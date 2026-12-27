@@ -1,4 +1,4 @@
-# Petal · Socratic tutor for probability
+# Petal · Socratic tutor for any pdf you give
 
 A student can ask for a worked explanation or try explaining a concept and get a guiding question. A five-node LangGraph workflow chooses between those modes. Llama 3.2 runs locally through Ollama, and FAISS retrieves passages from course notes.
 
