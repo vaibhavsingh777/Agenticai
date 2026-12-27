@@ -1,0 +1,43 @@
+{
+  "config": {
+    "model": "llama3.2",
+    "critic": "structured"
+  },
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "python": "3.11.18",
+  "index_sha256": "cbcdd74ab1aef75413ab6dfb59b62fb8a769d923fee6122b4a805cb6311222b4",
+  "ready_s": 2.587261665961705,
+  "rss_ready": 595165184,
+  "prompts": {
+    "TEACH_ME": "Explain expected value for a fair die in two short sentences.",
+    "EVALUATE_ME": "The expected value of a fair die is 3.5 because each face has equal probability."
+  },
+  "routes": {
+    "TEACH_ME": {
+      "first_s": 2.31447795801796,
+      "warm_s": [
+        2.3074472089647315,
+        2.3958536660065874,
+        2.8088888750062324,
+        1.5064409579499625,
+        2.0514901659917086
+      ],
+      "p50_s": 2.3074472089647315,
+      "p95_s": 2.8088888750062324,
+      "rss_after": 362954752
+    },
+    "EVALUATE_ME": {
+      "first_s": 3.2955979999969713,
+      "warm_s": [
+        2.2069657500251196,
+        2.400170417036861,
+        2.576749457977712,
+        2.1151932080392726,
+        3.1240203749621287
+      ],
+      "p50_s": 2.400170417036861,
+      "p95_s": 3.1240203749621287,
+      "rss_after": 201457664
+    }
+  }
+}

@@ -1,0 +1,34 @@
+Bundled license information:
+
+markdown-it/dist/markdown-it.mjs:
+  /*! markdown-it 15.2.1 https://github.com/markdown-it/markdown-it @license MIT */
+
+lucide/dist/esm/defaultAttributes.mjs:
+lucide/dist/esm/createElement.mjs:
+lucide/dist/esm/shared/src/utils/mergeClasses.mjs:
+lucide/dist/esm/shared/src/utils/hasA11yProp.mjs:
+lucide/dist/esm/shared/src/utils/toCamelCase.mjs:
+lucide/dist/esm/shared/src/utils/toPascalCase.mjs:
+lucide/dist/esm/replaceElement.mjs:
+lucide/dist/esm/icons/arrow-up-right.mjs:
+lucide/dist/esm/icons/arrow-up.mjs:
+lucide/dist/esm/icons/book-open.mjs:
+lucide/dist/esm/icons/chart-no-axes-column.mjs:
+lucide/dist/esm/icons/chevron-down.mjs:
+lucide/dist/esm/icons/circle-check.mjs:
+lucide/dist/esm/icons/copy.mjs:
+lucide/dist/esm/icons/file-text.mjs:
+lucide/dist/esm/icons/panel-left.mjs:
+lucide/dist/esm/icons/plus.mjs:
+lucide/dist/esm/icons/rotate-ccw-clock.mjs:
+lucide/dist/esm/icons/sparkles.mjs:
+lucide/dist/esm/icons/trash.mjs:
+lucide/dist/esm/icons/upload.mjs:
+lucide/dist/esm/icons/x.mjs:
+lucide/dist/esm/lucide.mjs:
+  /**
+   * @license lucide v1.96.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   */

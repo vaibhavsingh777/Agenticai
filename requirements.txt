@@ -16,3 +16,11 @@ pydantic
 langchain_huggingface
 pypdf
 sentence-transformers
+scikit-learn
+transformers
+torch
+fastapi==0.168.4
+uvicorn
+httpx
+prometheus-client
+psutil

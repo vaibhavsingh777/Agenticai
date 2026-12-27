@@ -6,6 +6,8 @@ def wiki_research_node(state: TutorState):
     AGENT 4: The Wikipedia Fetcher.
     Responsibility: Pull external web context for the Master Teacher.
     """
+    if state.get("local_only"):
+        return {"wiki_context": ""}
     query = state["current_answer"]
     
     try:

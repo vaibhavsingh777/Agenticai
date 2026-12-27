@@ -1,0 +1,1674 @@
+{
+  "started": "2026-12-25T06:14:08.629495+00:00",
+  "model": "llama3.2:latest",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "seed": 42,
+  "temperature": 0,
+  "baseline_sha256": "4ffbfde48ef7c9ddc96bdca4f5d9de145d54a9369113cdcd105c6ee554bb0d1e",
+  "prompt_source_sha256": "18002d7c5a5a5851a4b8c0c5ca87cbda34f409ecda0bbb335d37c954c4043c34",
+  "docstore_sha256": "14492cb432993953d44d2d2c47f4bac0d9f11f990d8a060f562369bbbcf15d54",
+  "results": {
+    "dense_control": {
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 2,
+          "reason": "Clearly defines E[X] as integral of probability density function."
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Lacks essential definition of a random variable."
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Defines sample space as set of all possible outcomes."
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Incorrect definition of sample space"
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Informal explanation of weighted sum matches passage 4."
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Informal definition aligns with formal definition in passage 4."
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 1,
+          "reason": "Informal explanation of integration in expectation calculation."
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear explanation of why expectation works for continuous variables."
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Informal explanation of variance concept."
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Lacks essential idea of variance as a measure of dispersion."
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Conditional probability explained in Example 3, Coin toss (Continued)"
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Claim lacks clarity and context."
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Informal explanation of independence, supported by passage 3."
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Incorrect definition of independent events."
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Explaination of discrete and continuous random variables is correct."
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Lack of definition for discrete and continuous random variables."
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Calculates expected value of die roll correctly."
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Calculates expected value of die roll correctly."
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Mean of uniform distribution is 0.75, supports student's claim."
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Expected value formula for continuous RV is given in passage 3."
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Transformed outcomes with original probabilities can be averaged."
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Missing essential idea: expected square is not explicitly defined."
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Informal explanation of mean increase."
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Lack of clear explanation of mean multiplication by five."
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 2,
+          "reason": "Informal explanation of variance formula."
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 2,
+          "reason": "Informal explanation of variance transformation."
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Tripling a measurement multiplies its variance by nine (passage 3)"
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Tripling a measurement does not triple its variance."
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear explanation of polydispersity index."
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Mn is number average, not molecular weight."
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Bayes' rule mentioned in passage 4 as part of calculating expected value."
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Lack of evidence for Bayes' rule in the provided passages."
+        }
+      ],
+      "supported": {
+        "n": 20,
+        "coverage": 0.9,
+        "invalid": 0,
+        "uncertain": 2,
+        "correct_total": 14,
+        "decided": {
+          "tp": 5,
+          "fp": 0,
+          "tn": 9,
+          "fn": 4,
+          "accuracy": 0.7777777777777778,
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "f1": 0.7142857142857143,
+          "false_positive_rate": 0.0
+        }
+      },
+      "all_dev": {
+        "n": 32,
+        "coverage": 0.90625,
+        "invalid": 0,
+        "uncertain": 3,
+        "correct_total": 25,
+        "decided": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 15,
+          "fn": 4,
+          "accuracy": 0.8620689655172413,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333334,
+          "false_positive_rate": 0.0
+        }
+      }
+    },
+    "dense": {
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 2,
+          "reason": "Clearly defines E[X] as integral of probability density function."
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Lacks essential definition of a random variable."
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Informal definition of sample space is consistent with mathematical definition."
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Incorrect definition of sample space (not a space where samples are stored)"
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Informal explanation of weighted sum matches definition in passage 3."
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear definition of expectation in student's explanation."
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 2,
+          "reason": "Informal explanation of integral definition of expectation."
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: discrete variables require summation, not addition."
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Informal explanation of variance calculation matches passage 3."
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Lacks essential idea of formula and calculation process."
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "P(A|B) = P(A and B) / P(B) is mentioned in passage 4."
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Claim lacks clarity and definition of 'situation'."
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Claim matches definition of independence in passages 1 and 3."
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Lack of definition of independent events in real life."
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Definition of discrete and continuous random variables."
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Lack of essential idea, discrete and continuous variables have different mathematical properties."
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Calculates expected value of die roll correctly."
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Mean is calculated as sum of product of each value and its probability."
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Missing essential idea of uniform distribution over (0, 90)"
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Expected value is integral over all possible values, not just a uniform interval."
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Directly states expected value of transformation for multiple variables."
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Incorrect application of formula, Var(X) = E[X^2] - (E[X])^2, not Var(X) = E[X^2] + (E[X])^2."
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Informal explanation, lacks mathematical rigor."
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Lack of clear definition of mean in discrete case."
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 2,
+          "reason": "Incorrect variance formula for Y = aX + b, Var(Y) = a2Var(X), not Var(Y) = Var(X)."
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 2,
+          "reason": "Incorrect variance formula for Y = aX + b, Var(Y) = a2Var(X), not Var(Y) = Var(X)."
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Incorrect formula: Var(X) = E[X^2] - (E[X])^2"
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: variance formula does not triple with tripling the measurement."
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "PDI definition matches passage 4"
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: polydispersity index calculation and its relation to molecular weight averages."
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of direct connection between Bayes' rule and the provided passages."
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Lack of evidence for Bayes' rule stating posterior equals prior regardless of evidence."
+        }
+      ],
+      "supported": {
+        "n": 20,
+        "coverage": 0.95,
+        "invalid": 0,
+        "uncertain": 1,
+        "correct_total": 14,
+        "decided": {
+          "tp": 8,
+          "fp": 4,
+          "tn": 6,
+          "fn": 1,
+          "accuracy": 0.7368421052631579,
+          "precision": 0.6666666666666666,
+          "recall": 0.8888888888888888,
+          "f1": 0.7619047619047619,
+          "false_positive_rate": 0.4
+        }
+      },
+      "all_dev": {
+        "n": 32,
+        "coverage": 0.90625,
+        "invalid": 0,
+        "uncertain": 3,
+        "correct_total": 24,
+        "decided": {
+          "tp": 13,
+          "fp": 4,
+          "tn": 11,
+          "fn": 1,
+          "accuracy": 0.8275862068965517,
+          "precision": 0.7647058823529411,
+          "recall": 0.9285714285714286,
+          "f1": 0.8387096774193549,
+          "false_positive_rate": 0.26666666666666666
+        }
+      }
+    },
+    "none": {
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal definition aligns with mathematical concept."
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Lacks a clear definition of a random variable."
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal definition aligns with standard mathematical definition."
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Incorrect definition of sample space."
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal definition aligns with mathematical concept."
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Lack of definition of expectation in probability theory."
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation aligns with mathematical definition."
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Incorrect application of expectation formula for continuous variables."
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation of variance concept."
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Incorrect definition of variance."
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal definition aligns with mathematical definition."
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal definition, but conceptually correct."
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal definition aligns with mathematical concept."
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Incorrect definition of independent events."
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation of discrete and continuous random variables."
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Lack of definition distinction between discrete and continuous variables."
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation of average calculation."
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation, but correct core idea."
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation of mean wait time."
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation aligns with basic probability concept."
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation, but conceptually correct."
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Incorrect application of expected value formula."
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation, but conceptually correct."
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Incorrect mathematical operation."
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation, but conceptually correct."
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation, but conceptually correct."
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Incorrect variance formula: Var(x) = x^2, not 9x^2"
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Incorrect concept of variance."
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal definition, but conceptually correct."
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation of polydispersity calculation."
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 0,
+          "reason": "Informal explanation of Bayes' theorem."
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Factual error: Bayes' rule does not state posterior equals prior."
+        }
+      ],
+      "supported": {
+        "n": 20,
+        "coverage": 1.0,
+        "invalid": 0,
+        "uncertain": 0,
+        "correct_total": 15,
+        "decided": {
+          "tp": 6,
+          "fp": 1,
+          "tn": 9,
+          "fn": 4,
+          "accuracy": 0.75,
+          "precision": 0.8571428571428571,
+          "recall": 0.6,
+          "f1": 0.7058823529411765,
+          "false_positive_rate": 0.1
+        }
+      },
+      "all_dev": {
+        "n": 32,
+        "coverage": 1.0,
+        "invalid": 0,
+        "uncertain": 0,
+        "correct_total": 26,
+        "decided": {
+          "tp": 11,
+          "fp": 1,
+          "tn": 15,
+          "fn": 5,
+          "accuracy": 0.8125,
+          "precision": 0.9166666666666666,
+          "recall": 0.6875,
+          "f1": 0.7857142857142857,
+          "false_positive_rate": 0.0625
+        }
+      }
+    },
+    "bm25": {
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Defines a random variable as a function mapping outcomes to real numbers."
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Lacks definition, contradicts mathematical definition."
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Definition of expected value directly relates to sample space."
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Incorrect definition of sample space, should be the set of all possible outcomes."
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Claim matches definition in Expectation of a discrete RV I (3)"
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clarity on 'expectation' concept."
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 2,
+          "reason": "Informal explanation of integration matches passage 2."
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: discrete and continuous variables have different formulas for expectation."
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Incorrect definition of variance, Var(X) = E[(X-μ)^2] is the second moment about the mean, not the expected value of the squared deviation from the mean."
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Lack of definition of variance in passages."
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of direct connection between Chebyshev's Inequality and conditional probability."
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear connection between conditional probability and expectation."
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of direct evidence on independence and probability relationship."
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Lacks mathematical definition of independent events."
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Clearly explains discrete and continuous random variables and their expectations."
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Lacks mathematical definition of discrete and continuous random variables."
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Calculates E[X] as 7/2, supports student's claim."
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 1,
+          "reason": "Mean of a fair die is calculated as (1+2+3+4+5+6)/6 = 3.5"
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Lack of uniform distribution over 0-90 minutes."
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: uniform distribution over (0, 90) not explicitly defined."
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 1,
+          "reason": "Informal explanation of averaging transformed outcomes with original probabilities."
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Lack of explicit statement that squaring is applied to the expected value, not the variable itself."
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of direct evidence on mean transformation."
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Lack of essential idea about mean transformation."
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Lack of explicit statement about variance of constant."
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Lack of direct statement on variance increase by constant."
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Incorrect variance formula application."
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Incorrect transformation of variance formula."
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: polydispersity index is not defined as weight average molecular weight divided by number average molecular weight."
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: polydispersity is not directly related to PDI = Mw /Mn."
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Bayes' rule mentioned in passage 3 as a weighted average of possible values."
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Lack of evidence on Bayes' rule in the passages."
+        }
+      ],
+      "supported": {
+        "n": 20,
+        "coverage": 0.9,
+        "invalid": 0,
+        "uncertain": 2,
+        "correct_total": 12,
+        "decided": {
+          "tp": 8,
+          "fp": 5,
+          "tn": 4,
+          "fn": 1,
+          "accuracy": 0.6666666666666666,
+          "precision": 0.6153846153846154,
+          "recall": 0.8888888888888888,
+          "f1": 0.7272727272727273,
+          "false_positive_rate": 0.5555555555555556
+        }
+      },
+      "all_dev": {
+        "n": 32,
+        "coverage": 0.84375,
+        "invalid": 0,
+        "uncertain": 5,
+        "correct_total": 21,
+        "decided": {
+          "tp": 13,
+          "fp": 5,
+          "tn": 8,
+          "fn": 1,
+          "accuracy": 0.7777777777777778,
+          "precision": 0.7222222222222222,
+          "recall": 0.9285714285714286,
+          "f1": 0.8125,
+          "false_positive_rate": 0.38461538461538464
+        }
+      }
+    },
+    "hybrid": {
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 2,
+          "reason": "Directly defines E[X] as integral of xfX(x)dx."
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Lacks definition of a random variable."
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Definition of expected value matches the student's claim."
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Incorrect definition of sample space, should be the set of all possible outcomes."
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Informal explanation of weighted sum matches definition in passage 3."
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear definition of expectation in student's claim."
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 2,
+          "reason": "Informal explanation of integral definition of expectation."
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear connection between discrete and continuous variables."
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Defines variance as the expected value of squared deviation from the mean."
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: variance is not just about difference between numbers, but also about expected value and standard deviation."
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear connection between conditional probability and Markov's/Chebyshev's inequalities."
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Claim lacks clarity and definition of 'situation'."
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Independence implies E[XY] = E[X]E[Y]"
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Incorrect definition of independence"
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Definition of PDF for continuous RV matches the student's claim."
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Lacks essential idea of discrete and continuous RVs being distinct."
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 2,
+          "reason": "Calculates E[X] as 7/2 using the formula for discrete random variables."
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 3,
+          "reason": "Mean is calculated as sum of product of each value and its probability."
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Incorrect application of the definition of expectation for continuous RV."
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: uniform distribution over (0, 90) not (0, 1.5)"
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear connection between transformed outcomes and original probabilities."
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Lack of essential idea about expected square."
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of direct relation between adding five to observations and mean."
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Claim contradicts mathematical definition of mean."
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 2,
+          "reason": "Var(aX + b) = a2Var(X) for a ≠ 0, b does not affect variance."
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Incorrect formula for variance of a constant added to a variable."
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Var(aX + b) = a2Var(X) does not imply Var(X) = 3Var(X)"
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 3,
+          "reason": "Var(aX) = a2Var(X) does not imply Var(X) = 3Var(X)"
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "PDI definition matches passage 4's explanation of expectation of a random variable."
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: polydispersity is not directly calculated by dividing Mn by Mw."
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of direct connection between Bayes' rule and the provided passages."
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 0,
+          "reason": "Bayes' rule does not state posterior equals prior regardless of evidence."
+        }
+      ],
+      "supported": {
+        "n": 20,
+        "coverage": 0.8,
+        "invalid": 0,
+        "uncertain": 4,
+        "correct_total": 12,
+        "decided": {
+          "tp": 7,
+          "fp": 3,
+          "tn": 5,
+          "fn": 1,
+          "accuracy": 0.75,
+          "precision": 0.7,
+          "recall": 0.875,
+          "f1": 0.7777777777777778,
+          "false_positive_rate": 0.375
+        }
+      },
+      "all_dev": {
+        "n": 32,
+        "coverage": 0.78125,
+        "invalid": 0,
+        "uncertain": 7,
+        "correct_total": 21,
+        "decided": {
+          "tp": 12,
+          "fp": 3,
+          "tn": 9,
+          "fn": 1,
+          "accuracy": 0.84,
+          "precision": 0.8,
+          "recall": 0.9230769230769231,
+          "f1": 0.8571428571428571,
+          "false_positive_rate": 0.25
+        }
+      }
+    },
+    "manual": {
+      "predictions": [
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 1,
+          "reason": "Defines expectation as weighted sum of values."
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear connection between expectation and expectation of a random variable."
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 1,
+          "reason": "Matches the mathematical definition of expectation for continuous RV."
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 2,
+          "reason": "Incorrect application of integral for continuous RVs."
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 4,
+          "reason": "Informal explanation of variance calculation matches passage 4."
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 4,
+          "reason": "Missing essential idea: Variance is not just about how different numbers are from each other."
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 1,
+          "reason": "Supports the claim with a mathematical derivation."
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 1,
+          "reason": "Correct application of expected value formula."
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear connection between phone call wait time and student's claim."
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear connection between phone call wait time and expected wait time."
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 2,
+          "reason": "Supports the idea of weighted averages with probabilities."
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Informal explanation, lacks mathematical rigor."
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 2,
+          "reason": "Incorrect application of expectation to variance."
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "predicted_gap": true,
+          "verdict": "GAP",
+          "evidence": 2,
+          "reason": "Incorrect application of expectation to mean multiplication."
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 1,
+          "reason": "Directly supports the claim with a mathematical proof."
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clear explanation of why adding a constant affects variance."
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of direct relation between tripling a measurement and variance multiplication."
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of direct relation between tripling a measurement and its variance."
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "predicted_gap": false,
+          "verdict": "PASS",
+          "evidence": 1,
+          "reason": "Informal explanation of polydispersity index concept."
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "predicted_gap": null,
+          "verdict": "UNCERTAIN",
+          "evidence": 0,
+          "reason": "Lack of clarity on polydispersity calculation."
+        }
+      ],
+      "supported": {
+        "n": 20,
+        "coverage": 0.6,
+        "invalid": 0,
+        "uncertain": 8,
+        "correct_total": 10,
+        "decided": {
+          "tp": 3,
+          "fp": 1,
+          "tn": 7,
+          "fn": 1,
+          "accuracy": 0.8333333333333334,
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "false_positive_rate": 0.125
+        }
+      }
+    }
+  }
+}

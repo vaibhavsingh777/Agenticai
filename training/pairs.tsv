@@ -1,0 +1,32 @@
+complement	The complement contains all outcomes outside the event.	The complement contains all outcomes inside the event.
+complement	An event and its complement cannot both happen.	An event and its complement can both happen.
+union	A union includes outcomes belonging to either event or both.	A union excludes outcomes belonging to both events.
+union	Adding event probabilities double counts their overlap.	Adding event probabilities automatically removes their overlap.
+intersection	An intersection requires both conditions to hold.	An intersection requires just one condition to hold.
+intersection	The intersection of disjoint events is empty.	The intersection of disjoint events is the whole sample space.
+disjoint	Two disjoint events of positive probability must be dependent.	Two disjoint events of positive probability must be independent.
+disjoint	Mutually exclusive events cannot occur together on one trial.	Mutually exclusive events must occur together on one trial.
+counting	The product rule multiplies the number of choices at successive stages with fixed counts.	The product rule adds the number of choices at successive stages with fixed counts.
+counting	A set of n distinct objects has two to the power n subsets.	A set of n distinct objects has n squared subsets for every n.
+permutations	Swapping distinct entries changes an ordered arrangement.	Swapping distinct entries preserves an ordered arrangement.
+permutations	There are n factorial ways to order n distinct books.	There are n squared ways to order n distinct books for every n.
+combinations	The order of selection is irrelevant when choosing a committee.	The order of selection matters when choosing an unordered committee.
+combinations	Choosing three people from ten gives as many groups as excluding three from ten.	Choosing three people from ten gives fewer groups than excluding three from ten.
+sampling	Random sampling with replacement can select the same item twice.	Random sampling with replacement cannot select the same item twice.
+sampling	Drawing without replacement reduces the remaining population size.	Drawing without replacement leaves the remaining population size unchanged.
+cdf	A cumulative distribution function cannot decrease as its argument grows.	A cumulative distribution function cannot increase as its argument grows.
+cdf	The cumulative distribution at x includes probability mass exactly at x.	The cumulative distribution at x excludes probability mass exactly at x.
+density	A probability density may exceed one on a short interval.	A probability density must stay below one on every interval.
+density	The total area under a probability density is one.	The maximum height of a probability density is one.
+quantiles	A median has at least half the probability on or below it.	A median has exactly half the probability strictly below it in every distribution.
+quantiles	The first quartile corresponds to the twenty-fifth percentile.	The first quartile corresponds to the seventy-fifth percentile.
+mode	A distribution may have several equally likely modes.	A distribution must have exactly one mode.
+mode	For a finite discrete distribution the mode maximizes the probability mass.	For a finite discrete distribution the mode minimizes the probability mass.
+binomial	A binomial count uses independent trials with a common success probability.	A binomial count requires the success probability to change after each trial.
+binomial	The number of successes in n Bernoulli trials cannot exceed n.	The number of successes in n Bernoulli trials can exceed n.
+geometric	The geometric waiting time for a first success is memoryless.	The geometric waiting time for a first success has increasing success probability after failures.
+geometric	Counting trials through the first success gives a minimum waiting time of one trial.	Counting trials through the first success gives a minimum waiting time of zero trials.
+poisson	A Poisson count with positive rate can take any nonnegative integer value.	A Poisson count with positive rate can take any nonnegative real value.
+poisson	Independent Poisson counts sum to a Poisson count with rates added.	Independent Poisson counts sum to a Poisson count with rates multiplied.
+normal	A normal density is symmetric about its center.	A normal density is skewed to the right of its center.
+normal	The standard normal distribution has unit standard deviation.	The standard normal distribution has zero standard deviation.

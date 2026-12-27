@@ -8,7 +8,11 @@ class TutorState(TypedDict):
     
     # Existing Feynman Pipeline State
     analyst_feedback: str
+    analyst_verdict: str
     
     # NEW: Router and Teacher State
     user_intent: str
     wiki_context: str
+    local_only: bool
+    mode: str
+    passages: list

@@ -1,44 +1,80 @@
-# scripts/eval_critic.py
-import sys, os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+"""Evaluate conceptual gap detection on the development cases."""
 
-from agents.critic.feynman_analyst import feynman_analyst_node
+import hashlib
+import json
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+from time import perf_counter
 
-test_cases = [
-    # Original 8
-    {"current_answer": "A random variable is a function that maps outcomes in a sample space to real numbers, allowing us to work numerically with random outcomes.", "has_gap": False},
-    {"current_answer": "A random variable is just a variable that changes randomly with no real definition.", "has_gap": True},
-    {"current_answer": "The sample space is the set of all possible outcomes of a random experiment, and every event is a subset of it.", "has_gap": False},
-    {"current_answer": "Sample space just means the space where samples are stored.", "has_gap": True},
-    {"current_answer": "The expectation of a random variable is its long-run average value, calculated as the weighted sum (or integral) of its possible values, weighted by their probabilities.", "has_gap": False},
-    {"current_answer": "Expectation just means what you expect to happen next.", "has_gap": True},
-    {"current_answer": "For a continuous random variable, expectation is computed by integrating the variable's value times its probability density function over its entire range.", "has_gap": False},
-    {"current_answer": "Expectation for continuous variables works exactly the same as for discrete ones, just add up all the values.", "has_gap": True},
+from agents.decisions import is_pass
+from evaluation.dataset import load_cases
 
-    # New: variance (near-certain to follow expectation in a probability unit)
-    {"current_answer": "Variance measures how spread out a random variable's values are around its mean, calculated as the expected value of the squared deviation from the mean.", "has_gap": False},
-    {"current_answer": "Variance just means how different the numbers are from each other.", "has_gap": True},
 
-    # New: conditional probability
-    {"current_answer": "Conditional probability P(A|B) is the probability that event A occurs given that event B has already occurred, calculated as P(A and B) divided by P(B).", "has_gap": False},
-    {"current_answer": "Conditional probability just means the probability changes depending on the situation.", "has_gap": True},
+def metrics(rows):
+    """Positive means a conceptual gap. Undefined rates are reported as zero."""
+    tp = fp = tn = fn = 0
+    for row in rows:
+        if row["has_gap"]:
+            if row["predicted_gap"]:
+                tp += 1
+            else:
+                fn += 1
+        elif row["predicted_gap"]:
+            fp += 1
+        else:
+            tn += 1
+    return {
+        "tp": tp, "fp": fp, "tn": tn, "fn": fn,
+        "accuracy": (tp + tn) / len(rows),
+        "precision": tp / max(tp + fp, 1),
+        "recall": tp / max(tp + fn, 1),
+        "f1": 2 * tp / max(2 * tp + fp + fn, 1),
+        "false_positive_rate": fp / max(fp + tn, 1),
+    }
 
-    # New: independence
-    {"current_answer": "Two events are independent if the occurrence of one does not affect the probability of the other, meaning P(A and B) equals P(A) times P(B).", "has_gap": False},
-    {"current_answer": "Independent events just means events that have nothing to do with each other in real life.", "has_gap": True},
 
-    # New: discrete vs continuous distinction
-    {"current_answer": "A discrete random variable takes on a countable set of distinct values, while a continuous random variable can take any value within a range, described by a probability density function rather than individual probabilities.", "has_gap": False},
-    {"current_answer": "Discrete and continuous random variables are basically the same thing, just different names.", "has_gap": True},
-]
+def evaluate(critic, cases):
+    rows = []
+    for case in cases:
+        start = perf_counter()
+        feedback = critic({"current_answer": case["current_answer"]})["analyst_feedback"]
+        if not feedback.strip():
+            raise ValueError("Empty critic response")
+        rows.append({
+            **case, "feedback": feedback, "predicted_gap": not is_pass(feedback),
+            "seconds": round(perf_counter() - start, 3),
+        })
+    return rows
 
-correct = 0
-for case in test_cases:
-    output = feynman_analyst_node({"current_answer": case["current_answer"]})
-    feedback = output["analyst_feedback"].strip()
-    predicted_gap = not feedback.upper().startswith("PASS")
-    is_correct = predicted_gap == case["has_gap"]
-    correct += is_correct
-    print(f"[{'✓' if is_correct else '✗'}] expected_gap={case['has_gap']} predicted_gap={predicted_gap} -> {feedback[:100]}")
 
-print(f"\nAccuracy: {correct}/{len(test_cases)} = {correct/len(test_cases)*100:.1f}%")
+def main():
+    import argparse
+    import ollama
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--split", choices=["baseline", "dev", "test"], default="baseline")
+    split = parser.parse_args().split
+    from agents.critic.feynman_analyst import feynman_analyst_node, llm
+
+    root = Path(__file__).resolve().parents[1]
+    model = next(m for m in ollama.list().models if m.model in {llm.model, llm.model + ":latest"})
+    files = [*sorted(Path("data/raw_pdfs").glob("*.pdf")), Path("data/db/index.faiss")]
+    report = {
+        "started": datetime.now(timezone.utc).isoformat(),
+        "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "dirty": bool(subprocess.check_output(["git", "-C", str(root), "status", "--porcelain"])),
+        "model": model.model, "digest": model.digest, "temperature": llm.temperature,
+        "seed": llm.seed,
+        "sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
+    }
+    rows = evaluate(feynman_analyst_node, load_cases(split))
+    report.update(split=split, metrics=metrics(rows), predictions=rows)
+    dest = root / "runs" / (datetime.now(timezone.utc).strftime("critic-%Y%m%dT%H%M%S%fZ.json"))
+    dest.parent.mkdir(exist_ok=True)
+    dest.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps(report["metrics"], indent=2))
+    print(dest)
+
+
+if __name__ == "__main__":
+    main()

@@ -3,3 +3,10 @@
 .lang/
 .DS_Store
 .env
+.venv/
+runs/
+.venv-tracking/
+.mlflow/
+
+frontend/node_modules/
+data/uploads/

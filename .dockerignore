@@ -1,0 +1,15 @@
+**
+!requirements-api.txt
+!requirements.lock
+!agents/
+!agents/**/*.py
+!graph/
+!graph/*.py
+!retriever/
+!retriever/*.py
+!service/
+!service/*.py
+!scripts/
+!scripts/index_data.py
+!scripts/__init__.py
+!service/static/**

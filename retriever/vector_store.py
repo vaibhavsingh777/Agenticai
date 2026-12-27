@@ -1,7 +1,8 @@
+from functools import lru_cache
 from langchain_community.vectorstores import FAISS 
 from langchain_huggingface import HuggingFaceEmbeddings # <-- UPDATED IMPORT
-import os
 
+@lru_cache(maxsize=1)
 def load_vector_store(persist_dir="data/db"):
     embedding = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
     return FAISS.load_local(

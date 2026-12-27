@@ -1,9 +1,9 @@
-from langchain_ollama import ChatOllama
+from agents.runtime import chat_model
 from retriever.vector_store import load_vector_store
 from graph.state import TutorState
 
 # Load resources once for speed
-llm = ChatOllama(model="llama3.2")
+llm = chat_model(temperature=0, seed=42)
 vector_store = load_vector_store()
 
 def feynman_analyst_node(state: TutorState):
@@ -14,7 +14,11 @@ def feynman_analyst_node(state: TutorState):
     student_answer = state["current_answer"]
     
     # RAG lookup against your local PDFs
-    docs = vector_store.similarity_search(student_answer, k=4)
+    docs = state.get("passages") or vector_store.similarity_search(student_answer, k=4)
+    return review(student_answer, docs)
+
+
+def review(student_answer, docs):
     truth_context = "\n".join([doc.page_content for doc in docs])
     
     prompt = f"""You are a strict technical reviewer in a multi-agent teaching system.

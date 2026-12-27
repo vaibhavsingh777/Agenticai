@@ -1,0 +1,1306 @@
+{
+  "stage": "classifier",
+  "train_sha256": "7b15ff0ce3d8097c78434edbe7b809fabc45ebb1db715f09706e2b424858c30b",
+  "cases_sha256": "35e1559e968738b6f2a40e0a04301559af92f153d9249830af0dd09221a1d8df",
+  "source_sha256": "3d503b2376628f41f8795d3dd50f90008ef1e0c2473dd293e4125af39d77eb6f",
+  "lock_sha256": "54bcd8654c3caf5ea6c4d9c0b9fa2284758374db501a52a320faf75583ee6e19",
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "split": "dev",
+  "train_n": 64,
+  "results": {
+    "length": {
+      "settings": {
+        "C": 1
+      },
+      "metrics": {
+        "tp": 11,
+        "fp": 12,
+        "tn": 4,
+        "fn": 5,
+        "accuracy": 0.46875,
+        "precision": 0.4782608695652174,
+        "recall": 0.6875,
+        "f1": 0.5641025641025641,
+        "false_positive_rate": 0.75
+      },
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "probability": 0.7664332523810218,
+          "predicted_gap": true
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "probability": 0.5834056949160983,
+          "predicted_gap": true
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "probability": 0.7345785060976093,
+          "predicted_gap": true
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "probability": 0.4990415152389478,
+          "predicted_gap": false
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "probability": 0.7955290855814604,
+          "predicted_gap": true
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "probability": 0.47776843784179734,
+          "predicted_gap": false
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "probability": 0.7345785060976093,
+          "predicted_gap": true
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "probability": 0.6631523193004669,
+          "predicted_gap": true
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "probability": 0.7813294608588429,
+          "predicted_gap": true
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "probability": 0.5203180632658354,
+          "predicted_gap": true
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "probability": 0.7813294608588429,
+          "predicted_gap": true
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "probability": 0.5203180632658354,
+          "predicted_gap": true
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "probability": 0.7813294608588429,
+          "predicted_gap": true
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "probability": 0.6241198118944127,
+          "predicted_gap": true
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "probability": 0.8849118297400195,
+          "predicted_gap": true
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "probability": 0.5625749478913397,
+          "predicted_gap": true
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "probability": 0.6241198118944127,
+          "predicted_gap": true
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "probability": 0.5834056949160983,
+          "predicted_gap": true
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "probability": 0.6241198118944127,
+          "predicted_gap": true
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "probability": 0.6241198118944127,
+          "predicted_gap": true
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "probability": 0.4990415152389478,
+          "predicted_gap": false
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "probability": 0.5203180632658354,
+          "predicted_gap": true
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "probability": 0.4990415152389478,
+          "predicted_gap": false
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "probability": 0.4990415152389478,
+          "predicted_gap": false
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "probability": 0.43553901899644965,
+          "predicted_gap": false
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "probability": 0.45657570135760117,
+          "predicted_gap": false
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "probability": 0.45657570135760117,
+          "predicted_gap": false
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "probability": 0.41473187518315074,
+          "predicted_gap": false
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "probability": 0.6241198118944127,
+          "predicted_gap": true
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "probability": 0.5625749478913397,
+          "predicted_gap": true
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "probability": 0.5625749478913397,
+          "predicted_gap": true
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "probability": 0.5415211615075489,
+          "predicted_gap": true
+        }
+      ]
+    },
+    "tfidf": {
+      "settings": {
+        "C": 1
+      },
+      "metrics": {
+        "tp": 10,
+        "fp": 9,
+        "tn": 7,
+        "fn": 6,
+        "accuracy": 0.53125,
+        "precision": 0.5263157894736842,
+        "recall": 0.625,
+        "f1": 0.5714285714285714,
+        "false_positive_rate": 0.5625
+      },
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "probability": 0.5298583056268108,
+          "predicted_gap": true
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "probability": 0.48854219813946154,
+          "predicted_gap": false
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "probability": 0.5396165283883175,
+          "predicted_gap": true
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "probability": 0.5511503769841521,
+          "predicted_gap": true
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "probability": 0.4854917029782027,
+          "predicted_gap": false
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "probability": 0.5242635680577336,
+          "predicted_gap": true
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "probability": 0.4974826717450064,
+          "predicted_gap": false
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "probability": 0.5312911760066651,
+          "predicted_gap": true
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "probability": 0.5131774886609697,
+          "predicted_gap": true
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "probability": 0.5276121569382474,
+          "predicted_gap": true
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "probability": 0.4842402314154256,
+          "predicted_gap": false
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "probability": 0.4941234250072054,
+          "predicted_gap": false
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "probability": 0.5037347965169907,
+          "predicted_gap": true
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "probability": 0.544425165936691,
+          "predicted_gap": true
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "probability": 0.5061948249666959,
+          "predicted_gap": true
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "probability": 0.5102328944731908,
+          "predicted_gap": true
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "probability": 0.48451779625064534,
+          "predicted_gap": false
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "probability": 0.47509254877265467,
+          "predicted_gap": false
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "probability": 0.4442874876094887,
+          "predicted_gap": false
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "probability": 0.49241568253934753,
+          "predicted_gap": false
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "probability": 0.5144978963287155,
+          "predicted_gap": true
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "probability": 0.5095659040641549,
+          "predicted_gap": true
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "probability": 0.5483006024040085,
+          "predicted_gap": true
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "probability": 0.511721846834268,
+          "predicted_gap": true
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "probability": 0.5453900881945792,
+          "predicted_gap": true
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "probability": 0.4965813253438435,
+          "predicted_gap": false
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "probability": 0.4750474601430012,
+          "predicted_gap": false
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "probability": 0.49662434696971314,
+          "predicted_gap": false
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "probability": 0.4949718239742339,
+          "predicted_gap": false
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "probability": 0.5050579832065728,
+          "predicted_gap": true
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "probability": 0.5394502080961489,
+          "predicted_gap": true
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "probability": 0.5151853147486237,
+          "predicted_gap": true
+        }
+      ]
+    },
+    "frozen": {
+      "settings": {
+        "C": 1
+      },
+      "metrics": {
+        "tp": 8,
+        "fp": 4,
+        "tn": 12,
+        "fn": 8,
+        "accuracy": 0.625,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285714,
+        "false_positive_rate": 0.25
+      },
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "probability": 0.4817003309726715,
+          "predicted_gap": false
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "probability": 0.49081921577453613,
+          "predicted_gap": false
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "probability": 0.5079851150512695,
+          "predicted_gap": true
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "probability": 0.5020712018013,
+          "predicted_gap": true
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "probability": 0.4238826036453247,
+          "predicted_gap": false
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "probability": 0.4921070337295532,
+          "predicted_gap": false
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "probability": 0.48377543687820435,
+          "predicted_gap": false
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "probability": 0.5238022208213806,
+          "predicted_gap": true
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "probability": 0.4876401424407959,
+          "predicted_gap": false
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "probability": 0.47187623381614685,
+          "predicted_gap": false
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "probability": 0.44916167855262756,
+          "predicted_gap": false
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "probability": 0.4841735064983368,
+          "predicted_gap": false
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "probability": 0.45333966612815857,
+          "predicted_gap": false
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "probability": 0.4765089154243469,
+          "predicted_gap": false
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "probability": 0.5133112668991089,
+          "predicted_gap": true
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "probability": 0.505611002445221,
+          "predicted_gap": true
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "probability": 0.49526339769363403,
+          "predicted_gap": false
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "probability": 0.4869052469730377,
+          "predicted_gap": false
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "probability": 0.48909035325050354,
+          "predicted_gap": false
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "probability": 0.5216794610023499,
+          "predicted_gap": true
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "probability": 0.48853573203086853,
+          "predicted_gap": false
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "probability": 0.5233857035636902,
+          "predicted_gap": true
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "probability": 0.4586186707019806,
+          "predicted_gap": false
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "probability": 0.4438509941101074,
+          "predicted_gap": false
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "probability": 0.5210498571395874,
+          "predicted_gap": true
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "probability": 0.5027719736099243,
+          "predicted_gap": true
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "probability": 0.49343058466911316,
+          "predicted_gap": false
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "probability": 0.5004501938819885,
+          "predicted_gap": true
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "probability": 0.4458026587963104,
+          "predicted_gap": false
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "probability": 0.45315471291542053,
+          "predicted_gap": false
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "probability": 0.5024733543395996,
+          "predicted_gap": true
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "probability": 0.5214323401451111,
+          "predicted_gap": true
+        }
+      ]
+    },
+    "tuned-42": {
+      "settings": {
+        "seed": 42,
+        "epochs": 5,
+        "batch_size": 8,
+        "loss": [
+          0.6990362629294395,
+          0.6942717805504799,
+          0.692135401070118,
+          0.6896179616451263,
+          0.6876586154103279
+        ],
+        "encoder_lr": 2e-05,
+        "head_lr": 0.003
+      },
+      "metrics": {
+        "tp": 5,
+        "fp": 5,
+        "tn": 11,
+        "fn": 11,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.3125,
+        "f1": 0.38461538461538464,
+        "false_positive_rate": 0.3125
+      },
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "probability": 0.47992032766342163,
+          "predicted_gap": false
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "probability": 0.489545613527298,
+          "predicted_gap": false
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "probability": 0.492710679769516,
+          "predicted_gap": false
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "probability": 0.49229729175567627,
+          "predicted_gap": false
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "probability": 0.4819050431251526,
+          "predicted_gap": false
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "probability": 0.4968799650669098,
+          "predicted_gap": false
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "probability": 0.48807740211486816,
+          "predicted_gap": false
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "probability": 0.4999542236328125,
+          "predicted_gap": false
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "probability": 0.5085559487342834,
+          "predicted_gap": true
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "probability": 0.5000995397567749,
+          "predicted_gap": true
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "probability": 0.47816231846809387,
+          "predicted_gap": false
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "probability": 0.48908716440200806,
+          "predicted_gap": false
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "probability": 0.48443785309791565,
+          "predicted_gap": false
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "probability": 0.496163934469223,
+          "predicted_gap": false
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "probability": 0.4866705536842346,
+          "predicted_gap": false
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "probability": 0.48249655961990356,
+          "predicted_gap": false
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "probability": 0.5035701394081116,
+          "predicted_gap": true
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "probability": 0.5016512870788574,
+          "predicted_gap": true
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "probability": 0.4889538586139679,
+          "predicted_gap": false
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "probability": 0.4971174895763397,
+          "predicted_gap": false
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "probability": 0.5016647577285767,
+          "predicted_gap": true
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "probability": 0.5166891813278198,
+          "predicted_gap": true
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "probability": 0.49409008026123047,
+          "predicted_gap": false
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "probability": 0.48427629470825195,
+          "predicted_gap": false
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "probability": 0.515601634979248,
+          "predicted_gap": true
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "probability": 0.5119318962097168,
+          "predicted_gap": true
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "probability": 0.49424657225608826,
+          "predicted_gap": false
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "probability": 0.49731653928756714,
+          "predicted_gap": false
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "probability": 0.493939608335495,
+          "predicted_gap": false
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "probability": 0.49056312441825867,
+          "predicted_gap": false
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "probability": 0.5090883374214172,
+          "predicted_gap": true
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "probability": 0.5230067372322083,
+          "predicted_gap": true
+        }
+      ]
+    },
+    "tuned-123": {
+      "settings": {
+        "seed": 123,
+        "epochs": 5,
+        "batch_size": 8,
+        "loss": [
+          0.6971779614686966,
+          0.6928052976727486,
+          0.6888536959886551,
+          0.6884797886013985,
+          0.6864799782633781
+        ],
+        "encoder_lr": 2e-05,
+        "head_lr": 0.003
+      },
+      "metrics": {
+        "tp": 4,
+        "fp": 3,
+        "tn": 13,
+        "fn": 12,
+        "accuracy": 0.53125,
+        "precision": 0.5714285714285714,
+        "recall": 0.25,
+        "f1": 0.34782608695652173,
+        "false_positive_rate": 0.1875
+      },
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "probability": 0.49152815341949463,
+          "predicted_gap": false
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "probability": 0.4954420030117035,
+          "predicted_gap": false
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "probability": 0.5060742497444153,
+          "predicted_gap": true
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "probability": 0.5025143027305603,
+          "predicted_gap": true
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "probability": 0.46546971797943115,
+          "predicted_gap": false
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "probability": 0.4861423969268799,
+          "predicted_gap": false
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "probability": 0.4831913709640503,
+          "predicted_gap": false
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "probability": 0.49310004711151123,
+          "predicted_gap": false
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "probability": 0.49033746123313904,
+          "predicted_gap": false
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "probability": 0.4880306124687195,
+          "predicted_gap": false
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "probability": 0.47101178765296936,
+          "predicted_gap": false
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "probability": 0.4818318784236908,
+          "predicted_gap": false
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "probability": 0.46826186776161194,
+          "predicted_gap": false
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "probability": 0.4803021550178528,
+          "predicted_gap": false
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "probability": 0.4961062967777252,
+          "predicted_gap": false
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "probability": 0.48875370621681213,
+          "predicted_gap": false
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "probability": 0.5034329891204834,
+          "predicted_gap": true
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "probability": 0.5025517344474792,
+          "predicted_gap": true
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "probability": 0.4920549690723419,
+          "predicted_gap": false
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "probability": 0.49683159589767456,
+          "predicted_gap": false
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "probability": 0.49377143383026123,
+          "predicted_gap": false
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "probability": 0.5024883151054382,
+          "predicted_gap": true
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "probability": 0.48477721214294434,
+          "predicted_gap": false
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "probability": 0.4808754026889801,
+          "predicted_gap": false
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "probability": 0.4962218105792999,
+          "predicted_gap": false
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "probability": 0.48968181014060974,
+          "predicted_gap": false
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "probability": 0.5024963021278381,
+          "predicted_gap": true
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "probability": 0.4984178841114044,
+          "predicted_gap": false
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "probability": 0.46973350644111633,
+          "predicted_gap": false
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "probability": 0.4719068109989166,
+          "predicted_gap": false
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "probability": 0.4949519634246826,
+          "predicted_gap": false
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "probability": 0.5017444491386414,
+          "predicted_gap": true
+        }
+      ]
+    },
+    "tuned-456": {
+      "settings": {
+        "seed": 456,
+        "epochs": 5,
+        "batch_size": 8,
+        "loss": [
+          0.6964525431394577,
+          0.6921368539333344,
+          0.689278319478035,
+          0.6875883862376213,
+          0.6859688311815262
+        ],
+        "encoder_lr": 2e-05,
+        "head_lr": 0.003
+      },
+      "metrics": {
+        "tp": 6,
+        "fp": 4,
+        "tn": 12,
+        "fn": 10,
+        "accuracy": 0.5625,
+        "precision": 0.6,
+        "recall": 0.375,
+        "f1": 0.46153846153846156,
+        "false_positive_rate": 0.25
+      },
+      "predictions": [
+        {
+          "id": "rv-ok",
+          "has_gap": false,
+          "probability": 0.5065531134605408,
+          "predicted_gap": true
+        },
+        {
+          "id": "rv-gap",
+          "has_gap": true,
+          "probability": 0.507850706577301,
+          "predicted_gap": true
+        },
+        {
+          "id": "sample-space-ok",
+          "has_gap": false,
+          "probability": 0.5087822079658508,
+          "predicted_gap": true
+        },
+        {
+          "id": "sample-space-gap",
+          "has_gap": true,
+          "probability": 0.5067895650863647,
+          "predicted_gap": true
+        },
+        {
+          "id": "mean-ok",
+          "has_gap": false,
+          "probability": 0.48304450511932373,
+          "predicted_gap": false
+        },
+        {
+          "id": "mean-gap",
+          "has_gap": true,
+          "probability": 0.49979087710380554,
+          "predicted_gap": false
+        },
+        {
+          "id": "continuous-ok",
+          "has_gap": false,
+          "probability": 0.49470454454421997,
+          "predicted_gap": false
+        },
+        {
+          "id": "continuous-gap",
+          "has_gap": true,
+          "probability": 0.5112043023109436,
+          "predicted_gap": true
+        },
+        {
+          "id": "variance-ok",
+          "has_gap": false,
+          "probability": 0.4987160265445709,
+          "predicted_gap": false
+        },
+        {
+          "id": "variance-gap",
+          "has_gap": true,
+          "probability": 0.49725332856178284,
+          "predicted_gap": false
+        },
+        {
+          "id": "conditional-ok",
+          "has_gap": false,
+          "probability": 0.4756873846054077,
+          "predicted_gap": false
+        },
+        {
+          "id": "conditional-gap",
+          "has_gap": true,
+          "probability": 0.4930112957954407,
+          "predicted_gap": false
+        },
+        {
+          "id": "independent-events-ok",
+          "has_gap": false,
+          "probability": 0.4794336259365082,
+          "predicted_gap": false
+        },
+        {
+          "id": "independent-events-gap",
+          "has_gap": true,
+          "probability": 0.485977441072464,
+          "predicted_gap": false
+        },
+        {
+          "id": "types-ok",
+          "has_gap": false,
+          "probability": 0.5113692879676819,
+          "predicted_gap": true
+        },
+        {
+          "id": "types-gap",
+          "has_gap": true,
+          "probability": 0.510460615158081,
+          "predicted_gap": true
+        },
+        {
+          "id": "die-ok",
+          "has_gap": false,
+          "probability": 0.4918729066848755,
+          "predicted_gap": false
+        },
+        {
+          "id": "die-gap",
+          "has_gap": true,
+          "probability": 0.4926213026046753,
+          "predicted_gap": false
+        },
+        {
+          "id": "waiting-ok",
+          "has_gap": false,
+          "probability": 0.4854843318462372,
+          "predicted_gap": false
+        },
+        {
+          "id": "waiting-gap",
+          "has_gap": true,
+          "probability": 0.4967910945415497,
+          "predicted_gap": false
+        },
+        {
+          "id": "transform-ok",
+          "has_gap": false,
+          "probability": 0.49333691596984863,
+          "predicted_gap": false
+        },
+        {
+          "id": "transform-gap",
+          "has_gap": true,
+          "probability": 0.5089434385299683,
+          "predicted_gap": true
+        },
+        {
+          "id": "linear-ok",
+          "has_gap": false,
+          "probability": 0.488162100315094,
+          "predicted_gap": false
+        },
+        {
+          "id": "linear-gap",
+          "has_gap": true,
+          "probability": 0.4820820689201355,
+          "predicted_gap": false
+        },
+        {
+          "id": "shift-ok",
+          "has_gap": false,
+          "probability": 0.5066753029823303,
+          "predicted_gap": true
+        },
+        {
+          "id": "shift-gap",
+          "has_gap": true,
+          "probability": 0.5013677477836609,
+          "predicted_gap": true
+        },
+        {
+          "id": "scale-ok",
+          "has_gap": false,
+          "probability": 0.49829351902008057,
+          "predicted_gap": false
+        },
+        {
+          "id": "scale-gap",
+          "has_gap": true,
+          "probability": 0.4950316250324249,
+          "predicted_gap": false
+        },
+        {
+          "id": "polymer-ok",
+          "has_gap": false,
+          "probability": 0.4763973355293274,
+          "predicted_gap": false
+        },
+        {
+          "id": "polymer-gap",
+          "has_gap": true,
+          "probability": 0.4731874167919159,
+          "predicted_gap": false
+        },
+        {
+          "id": "bayes-ok",
+          "has_gap": false,
+          "probability": 0.49065712094306946,
+          "predicted_gap": false
+        },
+        {
+          "id": "bayes-gap",
+          "has_gap": true,
+          "probability": 0.4947609305381775,
+          "predicted_gap": false
+        }
+      ]
+    }
+  }
+}

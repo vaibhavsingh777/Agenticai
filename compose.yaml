@@ -1,0 +1,16 @@
+services:
+  tutor:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434
+      TUTOR_MODEL: ${TUTOR_MODEL:-llama3.2}
+      TUTOR_CRITIC: ${TUTOR_CRITIC:-original}
+    volumes:
+      - ./data/raw_pdfs:/app/data/raw_pdfs:ro
+      - documents:/app/data/uploads
+      - embeddings:/home/tutor/cache
+volumes:
+  embeddings:
+  documents:

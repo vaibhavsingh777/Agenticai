@@ -1,0 +1,439 @@
+{
+  "started": "2026-12-25T06:05:38.325275+00:00",
+  "commit": "bf4fff761358e49cab474a1342daee239ee5be79",
+  "dirty": true,
+  "model": "llama3.2:latest",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "temperature": 0.0,
+  "seed": 42,
+  "sha256": {
+    "data/raw_pdfs/Expectations.pdf": "74ae551b4fa15b6775cc0fd66dfa2ae6011b89d0f2a74a6ae12458d47411fa8c",
+    "data/db/index.faiss": "cbcdd74ab1aef75413ab6dfb59b62fb8a769d923fee6122b4a805cb6311222b4"
+  },
+  "split": "dev",
+  "metrics": {
+    "tp": 6,
+    "fp": 0,
+    "tn": 16,
+    "fn": 10,
+    "accuracy": 0.6875,
+    "precision": 1.0,
+    "recall": 0.375,
+    "f1": 0.5454545454545454,
+    "false_positive_rate": 0.0
+  },
+  "predictions": [
+    {
+      "id": "rv-ok",
+      "split": "dev",
+      "topic": "rv",
+      "pages": [],
+      "current_answer": "A random variable is a function that maps outcomes in a sample space to real numbers, allowing us to work numerically with random outcomes.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.393
+    },
+    {
+      "id": "rv-gap",
+      "split": "dev",
+      "topic": "rv",
+      "pages": [],
+      "current_answer": "A random variable is just a variable that changes randomly with no real definition.",
+      "has_gap": true,
+      "feedback": "The student's statement \"A random variable is just a variable that changes randomly with no real definition\" is partially correct, but it lacks depth and clarity.\n\nA more accurate definition would be: \"A random variable is a variable that takes on a set of values with associated probabilities, which can be either discrete or continuous, and is used to model a phenomenon with uncertainty.\"\n\nThe student's statement is missing the crucial aspect of probability, which is a fundamental concept in random variables. A random variable is not just a variable that changes randomly, but rather a mathematical object that assigns a probability distribution to its possible values.\n\nThe student's statement also lacks specificity, as it does not distinguish between discrete and continuous random variables. A more precise definition would acknowledge the distinction between the two and provide examples or explanations to illustrate the concept.\n\nOverall, while the student's statement shows some understanding of the concept, it requires further clarification and refinement to accurately capture the essence of a random variable.",
+      "predicted_gap": true,
+      "seconds": 3.657
+    },
+    {
+      "id": "sample-space-ok",
+      "split": "dev",
+      "topic": "sample-space",
+      "pages": [],
+      "current_answer": "The sample space is the set of all possible outcomes of a random experiment, and every event is a subset of it.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.21
+    },
+    {
+      "id": "sample-space-gap",
+      "split": "dev",
+      "topic": "sample-space",
+      "pages": [],
+      "current_answer": "Sample space just means the space where samples are stored.",
+      "has_gap": true,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.076
+    },
+    {
+      "id": "mean-ok",
+      "split": "dev",
+      "topic": "mean",
+      "pages": [
+        4,
+        5
+      ],
+      "current_answer": "The expectation of a random variable is its long-run average value, calculated as the weighted sum (or integral) of its possible values, weighted by their probabilities.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.138
+    },
+    {
+      "id": "mean-gap",
+      "split": "dev",
+      "topic": "mean",
+      "pages": [
+        4,
+        5
+      ],
+      "current_answer": "Expectation just means what you expect to happen next.",
+      "has_gap": true,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.074
+    },
+    {
+      "id": "continuous-ok",
+      "split": "dev",
+      "topic": "continuous",
+      "pages": [
+        4,
+        18
+      ],
+      "current_answer": "For a continuous random variable, expectation is computed by integrating the variable's value times its probability density function over its entire range.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.078
+    },
+    {
+      "id": "continuous-gap",
+      "split": "dev",
+      "topic": "continuous",
+      "pages": [
+        4,
+        18
+      ],
+      "current_answer": "Expectation for continuous variables works exactly the same as for discrete ones, just add up all the values.",
+      "has_gap": true,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.069
+    },
+    {
+      "id": "variance-ok",
+      "split": "dev",
+      "topic": "variance",
+      "pages": [
+        20,
+        21,
+        22,
+        23,
+        26
+      ],
+      "current_answer": "Variance measures how spread out a random variable's values are around its mean, calculated as the expected value of the squared deviation from the mean.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.101
+    },
+    {
+      "id": "variance-gap",
+      "split": "dev",
+      "topic": "variance",
+      "pages": [
+        20,
+        21,
+        22,
+        23,
+        26
+      ],
+      "current_answer": "Variance just means how different the numbers are from each other.",
+      "has_gap": true,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.085
+    },
+    {
+      "id": "conditional-ok",
+      "split": "dev",
+      "topic": "conditional",
+      "pages": [],
+      "current_answer": "Conditional probability P(A|B) is the probability that event A occurs given that event B has already occurred, calculated as P(A and B) divided by P(B).",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.067
+    },
+    {
+      "id": "conditional-gap",
+      "split": "dev",
+      "topic": "conditional",
+      "pages": [],
+      "current_answer": "Conditional probability just means the probability changes depending on the situation.",
+      "has_gap": true,
+      "feedback": "The student's statement: \"Conditional probability just means the probability changes depending on the situation.\"\n\nThis statement is partially correct. Conditional probability does indeed involve changing probabilities based on new information or a specific condition. However, it's not the only aspect of conditional probability. A more complete definition would be: \"Conditional probability is a measure of the probability of an event occurring given that another event has already occurred.\"\n\nThe student's statement lacks the nuance of the concept, but it does capture the essence of the idea that probabilities can change based on new information.",
+      "predicted_gap": true,
+      "seconds": 2.222
+    },
+    {
+      "id": "independent-events-ok",
+      "split": "dev",
+      "topic": "independent-events",
+      "pages": [],
+      "current_answer": "Two events are independent if the occurrence of one does not affect the probability of the other, meaning P(A and B) equals P(A) times P(B).",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.144
+    },
+    {
+      "id": "independent-events-gap",
+      "split": "dev",
+      "topic": "independent-events",
+      "pages": [],
+      "current_answer": "Independent events just means events that have nothing to do with each other in real life.",
+      "has_gap": true,
+      "feedback": "The student's statement \"Independent events just means events that have nothing to do with each other in real life\" is partially correct, but it lacks the crucial detail that independence also implies zero covariance between the events. The student should have mentioned that independence means the covariance between the events is zero, not just that they have nothing to do with each other in real life.",
+      "predicted_gap": true,
+      "seconds": 1.59
+    },
+    {
+      "id": "types-ok",
+      "split": "dev",
+      "topic": "types",
+      "pages": [],
+      "current_answer": "A discrete random variable takes on a countable set of distinct values, while a continuous random variable can take any value within a range, described by a probability density function rather than individual probabilities.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.119
+    },
+    {
+      "id": "types-gap",
+      "split": "dev",
+      "topic": "types",
+      "pages": [],
+      "current_answer": "Discrete and continuous random variables are basically the same thing, just different names.",
+      "has_gap": true,
+      "feedback": "The student's statement \"Discrete and continuous random variables are basically the same thing, just different names\" is partially correct. However, it lacks depth and nuance. Discrete and continuous random variables differ fundamentally in their mathematical representation and the type of values they can take. Discrete random variables are defined by a probability mass function (PMF), while continuous random variables are defined by a probability density function (PDF). The student's statement overlooks this critical distinction.",
+      "predicted_gap": true,
+      "seconds": 1.941
+    },
+    {
+      "id": "die-ok",
+      "split": "dev",
+      "topic": "die",
+      "pages": [
+        7
+      ],
+      "current_answer": "The average roll of a fair six-sided die is 3.5 even though no face shows it.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.759
+    },
+    {
+      "id": "die-gap",
+      "split": "dev",
+      "topic": "die",
+      "pages": [
+        7
+      ],
+      "current_answer": "A fair six-sided die cannot have mean 3.5 because no face shows that number.",
+      "has_gap": true,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.756
+    },
+    {
+      "id": "waiting-ok",
+      "split": "dev",
+      "topic": "waiting",
+      "pages": [
+        12
+      ],
+      "current_answer": "With the call equally likely throughout the next 90 minutes the mean wait is 45 minutes.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.663
+    },
+    {
+      "id": "waiting-gap",
+      "split": "dev",
+      "topic": "waiting",
+      "pages": [
+        12
+      ],
+      "current_answer": "If the call comes uniformly in the next 90 minutes my expected wait is 90 minutes.",
+      "has_gap": true,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.651
+    },
+    {
+      "id": "transform-ok",
+      "split": "dev",
+      "topic": "transform",
+      "pages": [
+        17,
+        18
+      ],
+      "current_answer": "I can average the transformed outcomes using their original probabilities.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.826
+    },
+    {
+      "id": "transform-gap",
+      "split": "dev",
+      "topic": "transform",
+      "pages": [
+        17,
+        18
+      ],
+      "current_answer": "To find the expected square I always square the expected value.",
+      "has_gap": true,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.739
+    },
+    {
+      "id": "linear-ok",
+      "split": "dev",
+      "topic": "linear",
+      "pages": [
+        19,
+        24
+      ],
+      "current_answer": "Adding five to every observation raises its mean by five.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.64
+    },
+    {
+      "id": "linear-gap",
+      "split": "dev",
+      "topic": "linear",
+      "pages": [
+        19,
+        24
+      ],
+      "current_answer": "Adding five to every observation multiplies the mean by five.",
+      "has_gap": true,
+      "feedback": "The student's statement \"Adding five to every observation multiplies the mean by five\" is a correct conceptual understanding of how adding a constant to every observation affects the mean. \n\nPASS",
+      "predicted_gap": true,
+      "seconds": 1.199
+    },
+    {
+      "id": "shift-ok",
+      "split": "dev",
+      "topic": "shift",
+      "pages": [
+        24,
+        25
+      ],
+      "current_answer": "Adding a constant leaves the variance unchanged.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.797
+    },
+    {
+      "id": "shift-gap",
+      "split": "dev",
+      "topic": "shift",
+      "pages": [
+        24,
+        25
+      ],
+      "current_answer": "Adding a constant increases variance by that constant.",
+      "has_gap": true,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.807
+    },
+    {
+      "id": "scale-ok",
+      "split": "dev",
+      "topic": "scale",
+      "pages": [
+        24,
+        25
+      ],
+      "current_answer": "Tripling a measurement multiplies its variance by nine.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.668
+    },
+    {
+      "id": "scale-gap",
+      "split": "dev",
+      "topic": "scale",
+      "pages": [
+        24,
+        25
+      ],
+      "current_answer": "Tripling a measurement triples its variance.",
+      "has_gap": true,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.766
+    },
+    {
+      "id": "polymer-ok",
+      "split": "dev",
+      "topic": "polymer",
+      "pages": [
+        30
+      ],
+      "current_answer": "For polymers the polydispersity index is weight average molecular weight divided by number average molecular weight.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.574
+    },
+    {
+      "id": "polymer-gap",
+      "split": "dev",
+      "topic": "polymer",
+      "pages": [
+        30
+      ],
+      "current_answer": "I divide number average by weight average molecular weight to obtain polymer polydispersity.",
+      "has_gap": true,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.574
+    },
+    {
+      "id": "bayes-ok",
+      "split": "dev",
+      "topic": "bayes",
+      "pages": [],
+      "current_answer": "Bayes' rule relates posterior probability to the likelihood times the prior after normalization.",
+      "has_gap": false,
+      "feedback": "PASS",
+      "predicted_gap": false,
+      "seconds": 0.657
+    },
+    {
+      "id": "bayes-gap",
+      "split": "dev",
+      "topic": "bayes",
+      "pages": [],
+      "current_answer": "Bayes' rule says the posterior always equals the prior regardless of evidence.",
+      "has_gap": true,
+      "feedback": "The student's statement \"Bayes' rule says the posterior always equals the prior regardless of evidence\" is partially correct, but it lacks context and nuance.\n\nBayes' rule does indeed relate the prior and posterior distributions, but it also involves the likelihood of the evidence. The correct statement should be: \"Bayes' rule updates the prior distribution to obtain the posterior distribution, taking into account the likelihood of the evidence.\"\n\nThe student's statement oversimplifies the relationship between the prior, posterior, and evidence, and neglects the importance of the likelihood function.",
+      "predicted_gap": true,
+      "seconds": 2.55
+    }
+  ]
+}
