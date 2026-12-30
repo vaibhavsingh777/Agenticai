@@ -139,3 +139,19 @@ Limit each round to three different concepts. Follow an outgoing edge after a co
 Use SQLite in the existing documents volume. Record quiz outcomes only, with idempotency by course, session and position. Recompute Bayesian Knowledge Tracing estimates and review dates from events. Keep unauthenticated practice local. Use provisional priors, show raw counts, and distinguish retrieved page links from verified factual citations. See [system design](docs/architecture.md).
 
 The earlier transient quiz design is superseded for browser sessions. Retain the stateless API path when no session ID is supplied. Use an isolated database for automated quiz smoke tests. Separate historical experiment reports from current instructions and retire legacy scripts and generated indexes from the working tree.
+
+## 26 · Evaluate learner wording and improve quiz evidence · 2026-12-30
+
+Compare MiniLM, BM25 and reciprocal rank fusion with paired lecture-style and conversational queries. Keep live retrieval unchanged. MiniLM led overall Hit@4 but missed 12 of 27 paraphrases. Test changes on fresh learner questions before claiming improvement. See the [benchmark](docs/experiments.md#computer-networks).
+
+Rank networking excerpts using multiple whole-word cues and the surrounding explanation. For other courses, prefer a single sentence or bullet with enough context and one answer occurrence. Drop identical prompts with competing answers, accepting fewer questions. Refresh older uploaded quizzes in memory without changing stored files or learning events.
+
+## 27 · Keep direct MiniLM search after testing query expansion · 2026-12-30
+
+Compare five strategies under the same four-chunk budget. Rewriting dropped paraphrase hits from 15 to 10. Interleaving preserved 15 but lost three direct hits. An unconstrained reranking pilot returned prose, so restrict selection to integers 1–8. Reranking gained one fresh hit and lost one paraphrase hit, with lower MRR@4 on all splits. Keep both LLM calls offline. Save terms, candidate pages, selections and timings for [replay](docs/experiments.md#query-rewriting-and-reranking).
+
+Eleven paraphrases lacked any labeled page in the initial eight candidates. Audit relevance labels and broaden candidate retrieval before further ranking experiments. No personal quiz events were used.
+
+## 28 · Freeze the single-learner scope
+
+Keep the local tutor, deterministic quiz history and direct MiniLM retrieval as the final portfolio version. Leave rewriting and reranking in offline evaluation. The [walkthrough](docs/interview.md) records the demo, résumé claims and limits of the evidence. No simulated learning gains or multi-user deployment are claimed.

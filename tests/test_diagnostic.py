@@ -43,3 +43,25 @@ class DiagnosticTests(unittest.TestCase):
             self.assertIsNone(done["question"])
             self.assertEqual(done["review"], "Protocol stack")
             self.assertEqual(client.post(path, json={"attempts":attempts[:1]*2}).status_code, 422)
+
+
+class EvidenceTests(unittest.TestCase):
+    def generic(self, text, *labels):
+        graph = dict(curated=False, nodes=[dict(label=k, refs=[1]) for k in labels])
+        return items(graph, {("doc", 2): text})
+
+    def test_skip_weak_or_repeated_context(self):
+        for text in ("ampere • unrelated text about electric current goes here",
+                     "An ampere is an ampere in any system of units.",
+                     "Read more about current at https://example.org/ampere"):
+            self.assertFalse(self.generic(text, "ampere"))
+
+    def test_skip_ambiguous_prompt(self):
+        text = "The example unit in this table is volt. The example unit in this table is ampere."
+        self.assertFalse(self.generic(text, "volt", "ampere"))
+
+    def test_prefer_explanation_over_list(self):
+        graph = dict(curated=True, nodes=[dict(label="TCP", refs=[1])])
+        pages = {("doc", 2): "TCP UDP IP HTTP " * 20,
+                 ("doc", 3): "TCP provides a reliable byte stream."}
+        self.assertEqual(items(graph, pages)["TCP"]["ref"]["page"], 3)

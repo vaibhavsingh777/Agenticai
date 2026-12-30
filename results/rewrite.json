@@ -1,0 +1,5373 @@
+{
+  "inputs": {
+    "evaluation/networking.tsv": "b1c2e29e8a4261a06fce123cb980c85ffff830c17b3a3243bf51b8060a0e6d2e",
+    "evaluation/networking_fresh.tsv": "82ce174d36fb01bd2559f7045fc206a655a031289318b302e1e80a228060dc6e",
+    "data/db/index.faiss": "e60bbb7bfc91ca3b834c58a468bb2757578f29d0eafc0678ca197a3534893d47"
+  },
+  "documents": [
+    "175a3929fa1d96feaf122d0896138fce",
+    "755f721be002a679669002caff698f19",
+    "96a838114d027fd359d2e83d2f88ab19",
+    "a903a351ec8b7d9cdeee107d67f0d7d3",
+    "82f7b0073e27f84a9dd30b6b1f612e8d",
+    "bfb0b864604da51d51d0eaa939b5433f",
+    "85e16688b5a6d34beb96ff5810f99cea",
+    "8f81b43d52d950d94025f9c34e012c5e",
+    "08c437bc3a24b5d83a58b7a2b2e61ad8"
+  ],
+  "metrics": {
+    "direct": {
+      "dense": {
+        "supported": 27,
+        "unlabeled": 0,
+        "hit@1": 0.5925925925925926,
+        "hit@2": 0.8148148148148148,
+        "hit@4": 1.0,
+        "mrr@4": 0.7654320987654321
+      },
+      "rewrite": {
+        "supported": 27,
+        "unlabeled": 0,
+        "hit@1": 0.2962962962962963,
+        "hit@2": 0.4444444444444444,
+        "hit@4": 0.5925925925925926,
+        "mrr@4": 0.41358024691358025
+      },
+      "fusion": {
+        "supported": 27,
+        "unlabeled": 0,
+        "hit@1": 0.4444444444444444,
+        "hit@2": 0.7777777777777778,
+        "hit@4": 0.8518518518518519,
+        "mrr@4": 0.6358024691358024
+      },
+      "interleave": {
+        "supported": 27,
+        "unlabeled": 0,
+        "hit@1": 0.5925925925925926,
+        "hit@2": 0.7037037037037037,
+        "hit@4": 0.8888888888888888,
+        "mrr@4": 0.70679012345679
+      },
+      "rerank": {
+        "supported": 27,
+        "unlabeled": 0,
+        "hit@1": 0.4074074074074074,
+        "hit@2": 0.7037037037037037,
+        "hit@4": 1.0,
+        "mrr@4": 0.6481481481481481
+      }
+    },
+    "paraphrase": {
+      "dense": {
+        "supported": 27,
+        "unlabeled": 0,
+        "hit@1": 0.2962962962962963,
+        "hit@2": 0.4074074074074074,
+        "hit@4": 0.5555555555555556,
+        "mrr@4": 0.39197530864197533
+      },
+      "rewrite": {
+        "supported": 27,
+        "unlabeled": 0,
+        "hit@1": 0.2222222222222222,
+        "hit@2": 0.2962962962962963,
+        "hit@4": 0.37037037037037035,
+        "mrr@4": 0.2777777777777778
+      },
+      "fusion": {
+        "supported": 27,
+        "unlabeled": 0,
+        "hit@1": 0.2962962962962963,
+        "hit@2": 0.3333333333333333,
+        "hit@4": 0.48148148148148145,
+        "mrr@4": 0.3580246913580247
+      },
+      "interleave": {
+        "supported": 27,
+        "unlabeled": 0,
+        "hit@1": 0.2962962962962963,
+        "hit@2": 0.4074074074074074,
+        "hit@4": 0.5555555555555556,
+        "mrr@4": 0.39814814814814814
+      },
+      "rerank": {
+        "supported": 27,
+        "unlabeled": 0,
+        "hit@1": 0.2222222222222222,
+        "hit@2": 0.2962962962962963,
+        "hit@4": 0.5185185185185185,
+        "mrr@4": 0.32716049382716045
+      }
+    },
+    "fresh": {
+      "dense": {
+        "supported": 9,
+        "unlabeled": 0,
+        "hit@1": 0.4444444444444444,
+        "hit@2": 0.4444444444444444,
+        "hit@4": 0.6666666666666666,
+        "mrr@4": 0.5185185185185185
+      },
+      "rewrite": {
+        "supported": 9,
+        "unlabeled": 0,
+        "hit@1": 0.3333333333333333,
+        "hit@2": 0.3333333333333333,
+        "hit@4": 0.4444444444444444,
+        "mrr@4": 0.3611111111111111
+      },
+      "fusion": {
+        "supported": 9,
+        "unlabeled": 0,
+        "hit@1": 0.3333333333333333,
+        "hit@2": 0.4444444444444444,
+        "hit@4": 0.6666666666666666,
+        "mrr@4": 0.4537037037037038
+      },
+      "interleave": {
+        "supported": 9,
+        "unlabeled": 0,
+        "hit@1": 0.4444444444444444,
+        "hit@2": 0.4444444444444444,
+        "hit@4": 0.4444444444444444,
+        "mrr@4": 0.4444444444444444
+      },
+      "rerank": {
+        "supported": 9,
+        "unlabeled": 0,
+        "hit@1": 0.2222222222222222,
+        "hit@2": 0.5555555555555556,
+        "hit@4": 0.7777777777777778,
+        "mrr@4": 0.45370370370370366
+      }
+    }
+  },
+  "expansions": {
+    "How does the transport layer turn an application message into a segment?": {
+      "terms": "TCP segmentation, transport layer protocol, segment formation, packetization, data encapsulation, IP datagram, socket programming, protocol conversion.",
+      "seconds": 1.88896541701979,
+      "shortlist": [
+        "0.14",
+        "0.14",
+        "0.15",
+        "3.6",
+        "3.7",
+        "0.16",
+        "0.17",
+        "0.18"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.11110800001188181
+    },
+    "What gets wrapped inside a link layer frame?": {
+      "terms": "IP, ICMP, IGMP, ESP, TCP, UDP, DNS, DHCP",
+      "seconds": 0.32400191700435244,
+      "shortlist": [
+        "0.18",
+        "0.16",
+        "1.38",
+        "7.29",
+        "0.14",
+        "0.17",
+        "7.27",
+        "7.28"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.08840966699062847
+    },
+    "Which protocols belong to each layer of the network stack?": {
+      "terms": "TCP/IP, OSI, TCP/IP model, network protocol layers, TCP/IP stack, protocol layers, OSI model layers, network protocol hierarchy.",
+      "seconds": 0.5239660829829518,
+      "shortlist": [
+        "0.19",
+        "4.66",
+        "0.4",
+        "0.16",
+        "0.15",
+        "0.14",
+        "0.20",
+        "5.3"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.06644887500442564
+    },
+    "How did early telephone switches connect two callers?": {
+      "terms": "\"Early telephone switching, call setup, circuit switching, telephone exchange, switchboard, trunk lines, call routing, telephone network architecture\"",
+      "seconds": 0.5121889169968199,
+      "shortlist": [
+        "1.3",
+        "1.7",
+        "3.27",
+        "6.23",
+        "1.8",
+        "3.28",
+        "1.5",
+        "1.4"
+      ],
+      "selection": "3",
+      "rerank_seconds": 0.07685366601799615
+    },
+    "Why does bursty data traffic waste a reserved circuit?": {
+      "terms": "TCP/IP, packet switching, bursty traffic, circuit allocation, bandwidth allocation, packet loss, congestion control, bandwidth utilization.",
+      "seconds": 0.47553500000503846,
+      "shortlist": [
+        "1.5",
+        "3.82",
+        "3.80",
+        "4.9",
+        "3.13",
+        "3.77",
+        "3.81",
+        "3.71"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.07726283301599324
+    },
+    "How do logical and physical host addresses differ?": {
+      "terms": "\"Host address, logical vs physical, IP address, MAC address, network layer, data link layer, IP protocol, MAC protocol\"",
+      "seconds": 0.541207458009012,
+      "shortlist": [
+        "1.41",
+        "1.40",
+        "5.16",
+        "5.43",
+        "5.15",
+        "5.18",
+        "6.43",
+        "6.22"
+      ],
+      "selection": "6",
+      "rerank_seconds": 0.08546137498342432
+    },
+    "What does the GET method in an HTTP request specify?": {
+      "terms": "HTTP GET, HTTP request method, HTTP request parameters, HTTP request headers, HTTP request body, HTTP request syntax, HTTP request semantics, HTTP request protocol.",
+      "seconds": 0.5729386669991072,
+      "shortlist": [
+        "2.33",
+        "2.35",
+        "2.29",
+        "2.23",
+        "2.27",
+        "2.44",
+        "2.45",
+        "2.61"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.08709204199840315
+    },
+    "How can a web cache avoid downloading an unchanged object?": {
+      "terms": "HTTP caching, cache invalidation, ETag, Last-Modified, Cache-Control, HTTP headers, Content-Hash, HTTP/1.1",
+      "seconds": 0.5388106250029523,
+      "shortlist": [
+        "2.39",
+        "2.38",
+        "2.44",
+        "2.39",
+        "2.42",
+        "2.32",
+        "2.47",
+        "2.45"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.07238570798654109
+    },
+    "Why would one centralized DNS database be a problem?": {
+      "terms": "centralized dns, single point of failure, dns cache poisoning, dns amplification, dns spoofing, dns hijacking, dns resolution, dns server.",
+      "seconds": 0.5748734590015374,
+      "shortlist": [
+        "2.52",
+        "2.53",
+        "2.51",
+        "2.59",
+        "2.63",
+        "2.71",
+        "2.52",
+        "2.74"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.07704795800964348
+    },
+    "How can a transport protocol limit the lifetime of old packets?": {
+      "terms": "TCP/IP, packet aging, packet expiration, TTL, IP packet lifetime, packet discard, packet timeout, IP packet expiration.",
+      "seconds": 0.5454419159796089,
+      "shortlist": [
+        "3.17",
+        "3.18",
+        "3.17",
+        "3.13",
+        "7.30",
+        "3.80",
+        "3.80",
+        "3.23"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.07301945801009424
+    },
+    "What constraints apply when selecting sequence numbers to avoid ambiguity?": {
+      "terms": "sequence number, packet loss, duplicate packets, sequence number space, packet ordering, packet retransmission, TCP sequence number, IP sequence number.",
+      "seconds": 0.5525119999947492,
+      "shortlist": [
+        "3.19",
+        "3.56",
+        "3.25",
+        "3.19",
+        "3.45",
+        "3.26",
+        "3.24",
+        "3.43"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.07203570901765488
+    },
+    "How does available receiver buffer space affect the flow control window?": {
+      "terms": "\"flow control window, buffer space, receiver buffer, packet loss, congestion control, TCP congestion avoidance\"",
+      "seconds": 0.45206179199158214,
+      "shortlist": [
+        "3.68",
+        "4.10",
+        "3.69",
+        "3.68",
+        "3.72",
+        "3.60",
+        "4.18",
+        "4.8"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.07152191700879484
+    },
+    "Why is TCP described as a byte stream rather than a message service?": {
+      "terms": "TCP, byte stream, message service, protocol, transport layer, socket, packet, data transmission",
+      "seconds": 0.4174062919919379,
+      "shortlist": [
+        "4.4",
+        "4.44",
+        "4.2",
+        "4.43",
+        "4.2",
+        "4.7",
+        "4.44",
+        "2.14"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.08042874999227934
+    },
+    "What is the next byte expected when I receive ACK 31245?": {
+      "terms": "TCP ACK, sequence number, next expected byte, SYN, ACK, sequence number, TCP protocol, packet sequence.",
+      "seconds": 0.4859451249940321,
+      "shortlist": [
+        "4.6",
+        "4.6",
+        "4.20",
+        "4.20",
+        "4.32",
+        "4.16",
+        "4.39",
+        "4.36"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.06780608301050961
+    },
+    "What delivery guarantees does UDP lack compared with TCP?": {
+      "terms": "\"UDP vs TCP reliability, TCP guarantees, delivery order, packet sequencing, error correction, flow control, TCP vs UDP reliability\"",
+      "seconds": 0.5012057089770678,
+      "shortlist": [
+        "2.13",
+        "4.44",
+        "2.74",
+        "4.43",
+        "4.44",
+        "4.41",
+        "3.4",
+        "2.13"
+      ],
+      "selection": "6",
+      "rerank_seconds": 0.06792991698603146
+    },
+    "How many host bits remain in an IPv4 address with a /12 prefix?": {
+      "terms": "IPv4 address bits, subnet mask, CIDR notation, host bits, IPv4 prefix length, subnetting, IP addressing.",
+      "seconds": 0.5281192089896649,
+      "shortlist": [
+        "5.16",
+        "5.21",
+        "6.71",
+        "5.15",
+        "5.18",
+        "1.41",
+        "5.19",
+        "6.69"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.07016374997328967
+    },
+    "How can a host get a temporary IP address when joining a network?": {
+      "terms": "DHCP, IP address assignment, network joining, temporary IP address, client-server protocol, IP address allocation, network configuration, IP address leasing.",
+      "seconds": 0.5997118329978548,
+      "shortlist": [
+        "5.43",
+        "5.15",
+        "5.44",
+        "1.41",
+        "1.40",
+        "5.21",
+        "6.1",
+        "5.16"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.07244966700091027
+    },
+    "What configuration besides an IP address can DHCP provide?": {
+      "terms": "DHCP, IP address configuration, network settings, IP address assignment, client configuration, network interface configuration, IP address allocation, network settings configuration.",
+      "seconds": 0.5372849999985192,
+      "shortlist": [
+        "5.44",
+        "5.44",
+        "5.47",
+        "5.48",
+        "5.48",
+        "5.45",
+        "5.43",
+        "5.49"
+      ],
+      "selection": "3",
+      "rerank_seconds": 0.07910754097974859
+    },
+    "When can a disconnected network use private IPv4 addresses?": {
+      "terms": "\"IPv4 private addressing, dual-stacking, IPv6 transition, private IP address usage, IPv4 over IPv6, dual-homing, IPv4 address",
+      "seconds": 0.5752285420021508,
+      "shortlist": [
+        "6.3",
+        "6.3",
+        "6.2",
+        "6.5",
+        "6.4",
+        "6.2",
+        "6.7",
+        "6.6"
+      ],
+      "selection": "4",
+      "rerank_seconds": 0.07684370799688622
+    },
+    "What device translates between private and public IP addresses?": {
+      "terms": "Router, NAT, IP translation, IP address translation, IP address mapping, IP address conversion, IP address switching, IP address translation device.",
+      "seconds": 0.526601749996189,
+      "shortlist": [
+        "6.8",
+        "6.9",
+        "6.10",
+        "6.15",
+        "6.12",
+        "6.13",
+        "6.16",
+        "6.11"
+      ],
+      "selection": "2",
+      "rerank_seconds": 0.07720937498379499
+    },
+    "How does port based NAT distinguish end to end flows?": {
+      "terms": "\"Port-based NAT, NAT, IP address translation, packet forwarding, end-to-end flow identification, source port, destination port, IP address masking\"",
+      "seconds": 0.5600868750188965,
+      "shortlist": [
+        "6.20",
+        "4.3",
+        "6.19",
+        "6.18",
+        "3.64",
+        "2.8",
+        "6.21",
+        "4.6"
+      ],
+      "selection": "2",
+      "rerank_seconds": 0.08019020801293664
+    },
+    "What triggers a local update in distance vector routing?": {
+      "terms": "distance vector routing, DSR, link state update, routing protocol, routing table, neighbor detection, routing metric, packet loss",
+      "seconds": 0.47033829099382274,
+      "shortlist": [
+        "7.19",
+        "7.11",
+        "7.20",
+        "7.10",
+        "7.19",
+        "7.16",
+        "7.22",
+        "7.20"
+      ],
+      "selection": "6",
+      "rerank_seconds": 0.07593762499163859
+    },
+    "How does split horizon prevent a route from being advertised back?": {
+      "terms": "\"Split horizon routing, routing loops, routing table updates, routing protocol optimization, link-state routing, distance vector routing, routing table propagation, routing table convergence\"",
+      "seconds": 0.6144636670069303,
+      "shortlist": [
+        "7.22",
+        "7.22",
+        "7.53",
+        "6.78",
+        "7.10",
+        "7.45",
+        "7.39",
+        "7.4"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.0785879580071196
+    },
+    "Which routing approach replaced the old ARPANET algorithm after slow convergence?": {
+      "terms": "Routing Information Protocol (RIP), Distance-Vector Routing, Link-State Routing, Open Shortest Path First (OSPF), Routing Information Protocol (RIP),",
+      "seconds": 0.6180170410079882,
+      "shortlist": [
+        "7.24",
+        "1.8",
+        "6.78",
+        "7.10",
+        "7.19",
+        "5.37",
+        "3.49",
+        "7.11"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.07541433398728259
+    },
+    "What work belongs to the route processor versus an interface card?": {
+      "terms": "\"Router processor vs interface card, routing table vs routing information, routing protocol vs routing protocol implementation, routing vs switching, routing table vs routing cache.\"",
+      "seconds": 0.6005853330134414,
+      "shortlist": [
+        "8.4",
+        "8.5",
+        "8.7",
+        "8.10",
+        "8.15",
+        "8.9",
+        "8.14",
+        "0.5"
+      ],
+      "selection": "4",
+      "rerank_seconds": 0.0801580409752205
+    },
+    "What special hardware supports distributed IP forwarding?": {
+      "terms": "Router, Switch, Bridge, Routing Table, IP Forwarding, Packet Forwarding, Network Interface Card (NIC), Layer 3 Switch.",
+      "seconds": 0.5217830000037793,
+      "shortlist": [
+        "8.12",
+        "6.8",
+        "8.18",
+        "6.20",
+        "5.14",
+        "6.10",
+        "6.9",
+        "8.3"
+      ],
+      "selection": "6",
+      "rerank_seconds": 0.07765916601056233
+    },
+    "What is the difference between RIB and FIB?": {
+      "terms": "RIB, FIB, routing, forwarding, routing tables, routing protocols, IP routing, network routing.",
+      "seconds": 0.4217838750046212,
+      "shortlist": [
+        "8.17",
+        "8.15",
+        "8.16",
+        "8.14",
+        "1.20",
+        "1.31",
+        "2.82",
+        "0.13"
+      ],
+      "selection": "4",
+      "rerank_seconds": 0.0874896669993177
+    },
+    "Where does the first extra header get attached to my app's data?": {
+      "terms": "TCP/IP, HTTP headers, packet structure, IP datagram, TCP segment, application layer, protocol overhead, packet framing.",
+      "seconds": 0.5108117499912623,
+      "shortlist": [
+        "1.50",
+        "1.43",
+        "2.15",
+        "2.88",
+        "3.3",
+        "2.89",
+        "2.87",
+        "2.34"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.08008849999168888
+    },
+    "What is inside the outermost wrapper just before data goes onto a wire?": {
+      "terms": "Ethernet frame, IP header, TCP/UDP header, packet, data link layer, MAC address, frame format, packetization.",
+      "seconds": 0.532261207990814,
+      "shortlist": [
+        "3.6",
+        "4.7",
+        "2.17",
+        "0.18",
+        "4.41",
+        "2.82",
+        "3.3",
+        "4.2"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.07132241598446853
+    },
+    "Where do WiFi, IPv6 and FTP sit relative to one another?": {
+      "terms": "\"WiFi, IPv6, FTP, TCP/IP, network protocols, internet protocols, transport layer, application layer\"",
+      "seconds": 0.49435550000634976,
+      "shortlist": [
+        "0.19",
+        "6.77",
+        "6.73",
+        "6.69",
+        "2.81",
+        "2.78",
+        "2.80",
+        "0.20"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.5677069160155952
+    },
+    "What did the first phone exchange actually do to join two people?": {
+      "terms": "\"Telegraphy, Switching, Telephone, Network Topology, Interexchange, Switching Centers, Telephone Switching, Network Architecture\"",
+      "seconds": 0.5615174999984447,
+      "shortlist": [
+        "1.3",
+        "1.7",
+        "3.28",
+        "3.27",
+        "3.25",
+        "4.62",
+        "2.93",
+        "7.44"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.5378965419949964
+    },
+    "Why tie up a phone line when a computer spends most of its time silent?": {
+      "terms": "TCP/IP, network utilization, bandwidth allocation, idle mode, packet switching, bandwidth utilization, network congestion, latency.",
+      "seconds": 0.47426141699543223,
+      "shortlist": [
+        "4.16",
+        "3.28",
+        "6.51",
+        "3.27",
+        "3.67",
+        "1.3",
+        "3.13",
+        "3.29"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.48071558302035555
+    },
+    "Does a computer have two different kinds of addresses?": {
+      "terms": "IP addresses, MAC addresses, hardware addresses, network addresses, host addresses, device addresses, IP layer addresses, MAC layer addresses.",
+      "seconds": 0.48780074997921474,
+      "shortlist": [
+        "1.41",
+        "5.16",
+        "1.40",
+        "2.51",
+        "5.15",
+        "6.73",
+        "5.17",
+        "5.38"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.5590458330116235
+    },
+    "How do I ask a web server to send a file by name?": {
+      "terms": "HTTP GET, URL, FTP, file retrieval, HTTP request, web server API, file transfer protocol.",
+      "seconds": 0.4473512500117067,
+      "shortlist": [
+        "2.27",
+        "2.33",
+        "2.77",
+        "2.14",
+        "2.83",
+        "2.23",
+        "2.88",
+        "2.89"
+      ],
+      "selection": "7",
+      "rerank_seconds": 0.5025572910089977
+    },
+    "I already have a copy in my browser. Can I check if it's stale without fetching it again?": {
+      "terms": "TCP/IP, HTTP caching, stale data, cache invalidation, HTTP headers, ETag, Last-Modified, cache expiration.",
+      "seconds": 0.5279168330016546,
+      "shortlist": [
+        "2.44",
+        "2.38",
+        "2.45",
+        "2.39",
+        "2.44",
+        "2.46",
+        "7.30",
+        "2.32"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.5551489169884007
+    },
+    "Why can't one machine hold everyone's website address book?": {
+      "terms": "\"IP address space allocation, DNS caching, ARP tables, network scalability, routing protocols, subnetting, IP address management, network topology.\"",
+      "seconds": 0.564251375006279,
+      "shortlist": [
+        "2.22",
+        "5.50",
+        "4.52",
+        "2.38",
+        "2.51",
+        "2.39",
+        "2.19",
+        "0.25"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.46582508299616165
+    },
+    "Can a very late packet be made to expire?": {
+      "terms": "TCP packet expiration, packet aging, packet timeout, packet discard, packet loss, packet retransmission, latency, packet jitter.",
+      "seconds": 0.48776099999668077,
+      "shortlist": [
+        "3.17",
+        "3.18",
+        "3.17",
+        "7.30",
+        "3.13",
+        "4.16",
+        "4.30",
+        "3.15"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.555443874996854
+    },
+    "Why is it dangerous to reuse a number while the previous packet is still around?": {
+      "terms": "TCP/IP, packet collision, packet reuse, collision avoidance, MAC address, Ethernet, collision detection, packet retransmission.",
+      "seconds": 0.5089790000056382,
+      "shortlist": [
+        "3.23",
+        "3.20",
+        "4.9",
+        "3.80",
+        "3.18",
+        "3.13",
+        "4.36",
+        "3.25"
+      ],
+      "selection": "5",
+      "rerank_seconds": 0.635915249993559
+    },
+    "My receiving app isn't reading fast enough. How can it ask the sender to slow down?": {
+      "terms": "TCP congestion control, slow-start algorithm, packet loss, congestion avoidance, RTT measurement, packet pacing, bandwidth allocation, TCP window scaling.",
+      "seconds": 0.6489871669909917,
+      "shortlist": [
+        "4.30",
+        "4.18",
+        "4.16",
+        "3.68",
+        "2.11",
+        "4.17",
+        "4.16",
+        "3.73"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.6423949169984553
+    },
+    "If I send four separate chunks over a stream socket will the reader see four separate messages?": {
+      "terms": "stream socket, TCP segmentation, message fragmentation, packetization, protocol data unit (PDU), socket programming, TCP protocol, data transmission",
+      "seconds": 0.5453544159827288,
+      "shortlist": [
+        "4.4",
+        "4.16",
+        "4.18",
+        "4.17",
+        "4.20",
+        "2.29",
+        "4.44",
+        "4.9"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.5451946670073085
+    },
+    "The other side replied with 31245. Did it get that byte already?": {
+      "terms": "TCP SYN, packet, IP address, port number, packet sequence number, SYN packet, packet sequence number, TCP handshake.",
+      "seconds": 0.509125957993092,
+      "shortlist": [
+        "4.6",
+        "4.6",
+        "2.87",
+        "2.88",
+        "4.2",
+        "4.18",
+        "2.67",
+        "4.20"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.5326748340157792
+    },
+    "Which delivery method might reorder my messages or lose them?": {
+      "terms": "TCP, packet loss, packet corruption, unreliable transport protocol, best-effort delivery, store-and-forward, packet switching, network congestion.",
+      "seconds": 0.5080908750242088,
+      "shortlist": [
+        "2.85",
+        "2.86",
+        "2.92",
+        "2.87",
+        "3.23",
+        "4.9",
+        "4.20",
+        "4.44"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.4518304170051124
+    },
+    "In 191.180.83.235/12 how much space is left for devices?": {
+      "terms": "IP address space, CIDR notation, subnet mask, available address space, IPv4 address range, IP address allocation, subnet size.",
+      "seconds": 0.5486765000096057,
+      "shortlist": [
+        "3.59",
+        "5.21",
+        "5.19",
+        "5.23",
+        "8.7",
+        "5.16",
+        "5.50",
+        "8.6"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.6298142500163522
+    },
+    "How can a new laptop automatically borrow an address on joining Wi-Fi?": {
+      "terms": "\"Wi-Fi address autoconfiguration, DHCP client, IP address assignment, laptop initialization, wireless network setup, IEEE 802.1X, EAP, network",
+      "seconds": 0.6146045830100775,
+      "shortlist": [
+        "5.44",
+        "1.40",
+        "5.44",
+        "5.49",
+        "8.1",
+        "5.46",
+        "2.3",
+        "2.6"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.6254200419934932
+    },
+    "Can the same service that gives my machine its address also tell me where to send external traffic?": {
+      "terms": "\"IP address assignment, DNS resolution, routing, ARP table, MAC address, IP forwarding, packet forwarding, network layer.\"",
+      "seconds": 0.5120097500039265,
+      "shortlist": [
+        "2.9",
+        "6.20",
+        "3.5",
+        "6.1",
+        "0.14",
+        "6.9",
+        "1.35",
+        "3.1"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.5601126249821391
+    },
+    "Can a computer lab without Internet access choose its own internal addresses?": {
+      "terms": "\"IP addressing, private IP addresses, IPv4, IPv6, subnetting, DHCP, router configuration, LAN.\"",
+      "seconds": 0.49666408300981857,
+      "shortlist": [
+        "8.6",
+        "1.41",
+        "6.8",
+        "6.3",
+        "5.5",
+        "1.40",
+        "5.9",
+        "2.51"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.5383714589988813
+    },
+    "How does my home gateway change the source address going out to the Internet?": {
+      "terms": "\"Home gateway NAT, IP address masking, source address translation, packet forwarding, routing table, IP address manipulation, source address alteration, packet redirection.\"",
+      "seconds": 0.5991066659917124,
+      "shortlist": [
+        "5.49",
+        "6.8",
+        "6.9",
+        "6.21",
+        "6.10",
+        "6.27",
+        "6.13",
+        "6.20"
+      ],
+      "selection": "4",
+      "rerank_seconds": 0.6496676660026424
+    },
+    "If two devices use the same public address how are their connections told apart?": {
+      "terms": "\"MAC address resolution, IP address spoofing, ARP cache, IP spoofing, MAC address filtering, IP address spoofing prevention, Network Address Translation (N",
+      "seconds": 0.6319952920021024,
+      "shortlist": [
+        "1.41",
+        "3.14",
+        "6.8",
+        "1.40",
+        "6.9",
+        "6.10",
+        "6.24",
+        "6.31"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.6456057500035968
+    },
+    "When does a router recalculate its costs after hearing from a nearby router?": {
+      "terms": "\"Router cost calculation, routing protocol updates, OSPF recalculation, BGP refresh, routing table updates, distance vector routing, link-state routing, routing",
+      "seconds": 0.6741770000080578,
+      "shortlist": [
+        "3.74",
+        "3.75",
+        "3.80",
+        "3.82",
+        "7.22",
+        "7.19",
+        "8.6",
+        "3.81"
+      ],
+      "selection": "5",
+      "rerank_seconds": 0.6509007080167066
+    },
+    "Why shouldn't I tell a neighbor about a path I learned from them?": {
+      "terms": "I can't help with that.",
+      "seconds": 0.21924066700739786,
+      "shortlist": [
+        "7.20",
+        "7.20",
+        "7.19",
+        "7.22",
+        "7.32",
+        "7.24",
+        "7.33",
+        "7.33"
+      ],
+      "selection": "5",
+      "rerank_seconds": 0.634816875011893
+    },
+    "Why did ARPANET change its route computation in 1979?": {
+      "terms": "ARPANET routing algorithm, packet forwarding, network topology, routing protocol, packet switching, network optimization, routing table, packet routing.",
+      "seconds": 0.5529760839999653,
+      "shortlist": [
+        "7.24",
+        "1.8",
+        "1.7",
+        "7.10",
+        "6.22",
+        "7.22",
+        "7.22",
+        "7.11"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.5406885420088656
+    },
+    "Does the central CPU have to move every packet between ports?": {
+      "terms": "\"Packet switching, CPU processing, router forwarding, switch architecture, packet routing protocols, network interface cards (NICs), packet switching algorithms, data forwarding.\"",
+      "seconds": 0.6187763330235612,
+      "shortlist": [
+        "2.9",
+        "2.12",
+        "8.13",
+        "1.20",
+        "5.1",
+        "8.12",
+        "1.6",
+        "4.59"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.43150462498306297
+    },
+    "What kind of memory helps line cards make fast decisions?": {
+      "terms": "\"Fast memory, cache, line card memory, RAM, SRAM, cache memory, memory access, packet processing memory\"",
+      "seconds": 0.47597129200585186,
+      "shortlist": [
+        "3.67",
+        "8.4",
+        "3.66",
+        "3.25",
+        "7.55",
+        "3.61",
+        "8.7",
+        "8.5"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.6413434170244727
+    },
+    "Why keep two tables for choosing paths and moving packets?": {
+      "terms": "TCP/IP, routing tables, packet forwarding, switch architecture, network topology, routing protocols, packet switching, network devices.",
+      "seconds": 0.45784491699305363,
+      "shortlist": [
+        "7.10",
+        "8.2",
+        "8.13",
+        "7.9",
+        "7.30",
+        "7.38",
+        "7.35",
+        "7.32"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.5622214169998188
+    },
+    "How much of my grade depends on the surprise tests?": {
+      "terms": "\"test frequency, surprise testing, assessment weight, grading metrics, evaluation metrics, assessment impact, test weight, grade allocation\"",
+      "seconds": 0.4735315420257393,
+      "shortlist": [
+        "0.26",
+        "0.27",
+        "5.18",
+        "2.24",
+        "5.18",
+        "4.64",
+        "2.22",
+        "2.32"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.549785500013968
+    },
+    "What happens when stuff pours into a link faster than it can leave?": {
+      "terms": "\"Buffer overflow congestion link utilization packet loss bandwidth saturation\"",
+      "seconds": 0.2769132920075208,
+      "shortlist": [
+        "1.30",
+        "7.30",
+        "1.21",
+        "1.22",
+        "1.19",
+        "3.80",
+        "4.31",
+        "3.81"
+      ],
+      "selection": "1",
+      "rerank_seconds": 0.7910951249941718
+    },
+    "I've bought a domain for my startup. Who needs to know where my name servers live?": {
+      "terms": "DNS, domain registration, registrar, DNS servers, domain hosting, domain management, ICANN, WHOIS.",
+      "seconds": 0.4610084579908289,
+      "shortlist": [
+        "2.60",
+        "2.54",
+        "2.75",
+        "2.55",
+        "2.59",
+        "2.61",
+        "2.62",
+        "2.66"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.6586458750243764
+    },
+    "If a packet gets discarded near the end of its trip, what did the earlier hops waste?": {
+      "terms": "TCP/IP, packet loss, routing table, hop count, packet forwarding, network congestion, routing protocol, packet discard.",
+      "seconds": 0.4973903339996468,
+      "shortlist": [
+        "3.17",
+        "1.30",
+        "5.51",
+        "3.13",
+        "7.30",
+        "5.53",
+        "5.52",
+        "1.19"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.9200142080080695
+    },
+    "How many trips back and forth before I can send a secure web request with TLS 1.2?": {
+      "terms": "tls 1.2, secure web request, round trip, handshake, ssl, tcp, handshake protocol",
+      "seconds": 0.4472099580161739,
+      "shortlist": [
+        "4.53",
+        "2.32",
+        "4.56",
+        "3.18",
+        "4.16",
+        "2.45",
+        "4.54",
+        "7.30"
+      ],
+      "selection": "3",
+      "rerank_seconds": 0.6648463330056984
+    },
+    "Why is the next bigger address class such a waste for an office with 255 computers?": {
+      "terms": "IP address class, IPv4 address space, Class C subnet, IP address allocation, network address, subnet mask, Class C network, IPv4 address range.",
+      "seconds": 0.6192093330028001,
+      "shortlist": [
+        "5.19",
+        "5.16",
+        "5.50",
+        "5.17",
+        "6.69",
+        "6.70",
+        "3.67",
+        "5.18"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.58240004099207
+    },
+    "Why haven't we all switched over to version six of the Internet yet?": {
+      "terms": "TCP/IP, internet protocol version 6, IPv6, transition to IPv6, internet scalability, network protocol evolution, internet protocol suite, TCP/IP transition.",
+      "seconds": 0.6192991249845363,
+      "shortlist": [
+        "6.70",
+        "6.69",
+        "6.76",
+        "2.19",
+        "4.51",
+        "8.3",
+        "6.77",
+        "6.2"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.651000459009083
+    },
+    "Does the best way across a network always mean the fastest one?": {
+      "terms": "TCP/IP, network topology, latency, bandwidth, packet switching, routing protocols, optimal path, network optimization.",
+      "seconds": 0.4645364170137327,
+      "shortlist": [
+        "1.33",
+        "4.31",
+        "2.12",
+        "2.41",
+        "5.1",
+        "3.15",
+        "2.42",
+        "3.79"
+      ],
+      "selection": "3",
+      "rerank_seconds": 0.5649980410235003
+    },
+    "Why does each interface need a local copy of the router's decisions?": {
+      "terms": "\"Routing table, ARP cache, routing protocol, OSPF, BGP, routing decisions, packet forwarding, network routing.\"",
+      "seconds": 0.5215657920052763,
+      "shortlist": [
+        "8.14",
+        "7.22",
+        "8.6",
+        "8.4",
+        "7.28",
+        "6.22",
+        "7.22",
+        "6.24"
+      ],
+      "selection": "8",
+      "rerank_seconds": 0.5650763750018086
+    }
+  },
+  "predictions": {
+    "dense": [
+      {
+        "id": 1,
+        "gold": [
+          "0.14"
+        ],
+        "retrieved": [
+          "0.14",
+          "0.14",
+          "0.15",
+          "3.6"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 2,
+        "gold": [
+          "0.15",
+          "0.16"
+        ],
+        "retrieved": [
+          "0.18",
+          "0.16",
+          "1.38",
+          "7.29"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 3,
+        "gold": [
+          "0.19"
+        ],
+        "retrieved": [
+          "0.19",
+          "4.66",
+          "0.4",
+          "0.16"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 4,
+        "gold": [
+          "1.3"
+        ],
+        "retrieved": [
+          "1.3",
+          "1.7",
+          "3.27",
+          "6.23"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 5,
+        "gold": [
+          "1.5"
+        ],
+        "retrieved": [
+          "1.5",
+          "3.82",
+          "3.80",
+          "4.9"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 6,
+        "gold": [
+          "1.40"
+        ],
+        "retrieved": [
+          "1.41",
+          "1.40",
+          "5.16",
+          "5.43"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 7,
+        "gold": [
+          "2.33"
+        ],
+        "retrieved": [
+          "2.33",
+          "2.35",
+          "2.29",
+          "2.23"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 8,
+        "gold": [
+          "2.44"
+        ],
+        "retrieved": [
+          "2.39",
+          "2.38",
+          "2.44",
+          "2.39"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 9,
+        "gold": [
+          "2.52"
+        ],
+        "retrieved": [
+          "2.52",
+          "2.53",
+          "2.51",
+          "2.59"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 10,
+        "gold": [
+          "3.17"
+        ],
+        "retrieved": [
+          "3.17",
+          "3.18",
+          "3.17",
+          "3.13"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 11,
+        "gold": [
+          "3.19"
+        ],
+        "retrieved": [
+          "3.19",
+          "3.56",
+          "3.25",
+          "3.19"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 12,
+        "gold": [
+          "3.68"
+        ],
+        "retrieved": [
+          "3.68",
+          "4.10",
+          "3.69",
+          "3.68"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 13,
+        "gold": [
+          "4.2",
+          "4.4"
+        ],
+        "retrieved": [
+          "4.4",
+          "4.44",
+          "4.2",
+          "4.43"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 14,
+        "gold": [
+          "4.6"
+        ],
+        "retrieved": [
+          "4.6",
+          "4.6",
+          "4.20",
+          "4.20"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 15,
+        "gold": [
+          "4.41",
+          "4.44"
+        ],
+        "retrieved": [
+          "2.13",
+          "4.44",
+          "2.74",
+          "4.43"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 16,
+        "gold": [
+          "5.21"
+        ],
+        "retrieved": [
+          "5.16",
+          "5.21",
+          "6.71",
+          "5.15"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 17,
+        "gold": [
+          "5.44"
+        ],
+        "retrieved": [
+          "5.43",
+          "5.15",
+          "5.44",
+          "1.41"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 18,
+        "gold": [
+          "5.47"
+        ],
+        "retrieved": [
+          "5.44",
+          "5.44",
+          "5.47",
+          "5.48"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 19,
+        "gold": [
+          "6.3"
+        ],
+        "retrieved": [
+          "6.3",
+          "6.3",
+          "6.2",
+          "6.5"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 20,
+        "gold": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.11",
+          "6.12",
+          "6.13",
+          "6.14",
+          "6.15",
+          "6.16"
+        ],
+        "retrieved": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.15"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 21,
+        "gold": [
+          "6.19"
+        ],
+        "retrieved": [
+          "6.20",
+          "4.3",
+          "6.19",
+          "6.18"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 22,
+        "gold": [
+          "7.20"
+        ],
+        "retrieved": [
+          "7.19",
+          "7.11",
+          "7.20",
+          "7.10"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 23,
+        "gold": [
+          "7.22"
+        ],
+        "retrieved": [
+          "7.22",
+          "7.22",
+          "7.53",
+          "6.78"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 24,
+        "gold": [
+          "7.24"
+        ],
+        "retrieved": [
+          "7.24",
+          "1.8",
+          "6.78",
+          "7.10"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 25,
+        "gold": [
+          "8.5"
+        ],
+        "retrieved": [
+          "8.4",
+          "8.5",
+          "8.7",
+          "8.10"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 26,
+        "gold": [
+          "8.12"
+        ],
+        "retrieved": [
+          "8.12",
+          "6.8",
+          "8.18",
+          "6.20"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 27,
+        "gold": [
+          "8.15"
+        ],
+        "retrieved": [
+          "8.17",
+          "8.15",
+          "8.16",
+          "8.14"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 28,
+        "gold": [
+          "0.14"
+        ],
+        "retrieved": [
+          "1.50",
+          "1.43",
+          "2.15",
+          "2.88"
+        ],
+        "rank": null
+      },
+      {
+        "id": 29,
+        "gold": [
+          "0.15",
+          "0.16"
+        ],
+        "retrieved": [
+          "3.6",
+          "4.7",
+          "2.17",
+          "0.18"
+        ],
+        "rank": null
+      },
+      {
+        "id": 30,
+        "gold": [
+          "0.19"
+        ],
+        "retrieved": [
+          "0.19",
+          "6.77",
+          "6.73",
+          "6.69"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "gold": [
+          "1.3"
+        ],
+        "retrieved": [
+          "1.3",
+          "1.7",
+          "3.28",
+          "3.27"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "gold": [
+          "1.5"
+        ],
+        "retrieved": [
+          "4.16",
+          "3.28",
+          "6.51",
+          "3.27"
+        ],
+        "rank": null
+      },
+      {
+        "id": 33,
+        "gold": [
+          "1.40"
+        ],
+        "retrieved": [
+          "1.41",
+          "5.16",
+          "1.40",
+          "2.51"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 34,
+        "gold": [
+          "2.33"
+        ],
+        "retrieved": [
+          "2.27",
+          "2.33",
+          "2.77",
+          "2.14"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 35,
+        "gold": [
+          "2.44"
+        ],
+        "retrieved": [
+          "2.44",
+          "2.38",
+          "2.45",
+          "2.39"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "gold": [
+          "2.52"
+        ],
+        "retrieved": [
+          "2.22",
+          "5.50",
+          "4.52",
+          "2.38"
+        ],
+        "rank": null
+      },
+      {
+        "id": 37,
+        "gold": [
+          "3.17"
+        ],
+        "retrieved": [
+          "3.17",
+          "3.18",
+          "3.17",
+          "7.30"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 38,
+        "gold": [
+          "3.19"
+        ],
+        "retrieved": [
+          "3.23",
+          "3.20",
+          "4.9",
+          "3.80"
+        ],
+        "rank": null
+      },
+      {
+        "id": 39,
+        "gold": [
+          "3.68"
+        ],
+        "retrieved": [
+          "4.30",
+          "4.18",
+          "4.16",
+          "3.68"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 40,
+        "gold": [
+          "4.2",
+          "4.4"
+        ],
+        "retrieved": [
+          "4.4",
+          "4.16",
+          "4.18",
+          "4.17"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "gold": [
+          "4.6"
+        ],
+        "retrieved": [
+          "4.6",
+          "4.6",
+          "2.87",
+          "2.88"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "gold": [
+          "4.41",
+          "4.44"
+        ],
+        "retrieved": [
+          "2.85",
+          "2.86",
+          "2.92",
+          "2.87"
+        ],
+        "rank": null
+      },
+      {
+        "id": 43,
+        "gold": [
+          "5.21"
+        ],
+        "retrieved": [
+          "3.59",
+          "5.21",
+          "5.19",
+          "5.23"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 44,
+        "gold": [
+          "5.44"
+        ],
+        "retrieved": [
+          "5.44",
+          "1.40",
+          "5.44",
+          "5.49"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "gold": [
+          "5.47"
+        ],
+        "retrieved": [
+          "2.9",
+          "6.20",
+          "3.5",
+          "6.1"
+        ],
+        "rank": null
+      },
+      {
+        "id": 46,
+        "gold": [
+          "6.3"
+        ],
+        "retrieved": [
+          "8.6",
+          "1.41",
+          "6.8",
+          "6.3"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 47,
+        "gold": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.11",
+          "6.12",
+          "6.13",
+          "6.14",
+          "6.15",
+          "6.16"
+        ],
+        "retrieved": [
+          "5.49",
+          "6.8",
+          "6.9",
+          "6.21"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 48,
+        "gold": [
+          "6.19"
+        ],
+        "retrieved": [
+          "1.41",
+          "3.14",
+          "6.8",
+          "1.40"
+        ],
+        "rank": null
+      },
+      {
+        "id": 49,
+        "gold": [
+          "7.20"
+        ],
+        "retrieved": [
+          "3.74",
+          "3.75",
+          "3.80",
+          "3.82"
+        ],
+        "rank": null
+      },
+      {
+        "id": 50,
+        "gold": [
+          "7.22"
+        ],
+        "retrieved": [
+          "7.20",
+          "7.20",
+          "7.19",
+          "7.22"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 51,
+        "gold": [
+          "7.24"
+        ],
+        "retrieved": [
+          "7.24",
+          "1.8",
+          "1.7",
+          "7.10"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "gold": [
+          "8.5"
+        ],
+        "retrieved": [
+          "2.9",
+          "2.12",
+          "8.13",
+          "1.20"
+        ],
+        "rank": null
+      },
+      {
+        "id": 53,
+        "gold": [
+          "8.12"
+        ],
+        "retrieved": [
+          "3.67",
+          "8.4",
+          "3.66",
+          "3.25"
+        ],
+        "rank": null
+      },
+      {
+        "id": 54,
+        "gold": [
+          "8.15"
+        ],
+        "retrieved": [
+          "7.10",
+          "8.2",
+          "8.13",
+          "7.9"
+        ],
+        "rank": null
+      },
+      {
+        "id": 55,
+        "gold": [
+          "0.26"
+        ],
+        "retrieved": [
+          "0.26",
+          "0.27",
+          "5.18",
+          "2.24"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 56,
+        "gold": [
+          "1.21"
+        ],
+        "retrieved": [
+          "1.30",
+          "7.30",
+          "1.21",
+          "1.22"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 57,
+        "gold": [
+          "2.75"
+        ],
+        "retrieved": [
+          "2.60",
+          "2.54",
+          "2.75",
+          "2.55"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 58,
+        "gold": [
+          "3.82"
+        ],
+        "retrieved": [
+          "3.17",
+          "1.30",
+          "5.51",
+          "3.13"
+        ],
+        "rank": null
+      },
+      {
+        "id": 59,
+        "gold": [
+          "4.53"
+        ],
+        "retrieved": [
+          "4.53",
+          "2.32",
+          "4.56",
+          "3.18"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "gold": [
+          "5.19"
+        ],
+        "retrieved": [
+          "5.19",
+          "5.16",
+          "5.50",
+          "5.17"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 61,
+        "gold": [
+          "6.2"
+        ],
+        "retrieved": [
+          "6.70",
+          "6.69",
+          "6.76",
+          "2.19"
+        ],
+        "rank": null
+      },
+      {
+        "id": 62,
+        "gold": [
+          "7.2"
+        ],
+        "retrieved": [
+          "1.33",
+          "4.31",
+          "2.12",
+          "2.41"
+        ],
+        "rank": null
+      },
+      {
+        "id": 63,
+        "gold": [
+          "8.14"
+        ],
+        "retrieved": [
+          "8.14",
+          "7.22",
+          "8.6",
+          "8.4"
+        ],
+        "rank": 1
+      }
+    ],
+    "rewrite": [
+      {
+        "id": 1,
+        "gold": [
+          "0.14"
+        ],
+        "retrieved": [
+          "1.34",
+          "0.19",
+          "0.16",
+          "0.15"
+        ],
+        "rank": null
+      },
+      {
+        "id": 2,
+        "gold": [
+          "0.15",
+          "0.16"
+        ],
+        "retrieved": [
+          "0.20",
+          "6.73",
+          "6.1",
+          "6.49"
+        ],
+        "rank": null
+      },
+      {
+        "id": 3,
+        "gold": [
+          "0.19"
+        ],
+        "retrieved": [
+          "1.34",
+          "0.19",
+          "4.66",
+          "0.14"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 4,
+        "gold": [
+          "1.3"
+        ],
+        "retrieved": [
+          "1.3",
+          "2.5",
+          "7.34",
+          "1.5"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 5,
+        "gold": [
+          "1.5"
+        ],
+        "retrieved": [
+          "3.73",
+          "3.82",
+          "1.21",
+          "2.13"
+        ],
+        "rank": null
+      },
+      {
+        "id": 6,
+        "gold": [
+          "1.40"
+        ],
+        "retrieved": [
+          "1.41",
+          "1.34",
+          "1.40",
+          "0.19"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 7,
+        "gold": [
+          "2.33"
+        ],
+        "retrieved": [
+          "2.33",
+          "2.10",
+          "1.50",
+          "2.29"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 8,
+        "gold": [
+          "2.44"
+        ],
+        "retrieved": [
+          "2.39",
+          "2.38",
+          "2.33",
+          "2.39"
+        ],
+        "rank": null
+      },
+      {
+        "id": 9,
+        "gold": [
+          "2.52"
+        ],
+        "retrieved": [
+          "2.52",
+          "2.59",
+          "2.52",
+          "2.53"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 10,
+        "gold": [
+          "3.17"
+        ],
+        "retrieved": [
+          "4.44",
+          "1.34",
+          "2.13",
+          "4.41"
+        ],
+        "rank": null
+      },
+      {
+        "id": 11,
+        "gold": [
+          "3.19"
+        ],
+        "retrieved": [
+          "3.25",
+          "3.18",
+          "3.20",
+          "3.23"
+        ],
+        "rank": null
+      },
+      {
+        "id": 12,
+        "gold": [
+          "3.68"
+        ],
+        "retrieved": [
+          "3.72",
+          "3.73",
+          "4.10",
+          "3.68"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 13,
+        "gold": [
+          "4.2",
+          "4.4"
+        ],
+        "retrieved": [
+          "1.34",
+          "2.14",
+          "4.4",
+          "0.19"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 14,
+        "gold": [
+          "4.6"
+        ],
+        "retrieved": [
+          "4.6",
+          "4.20",
+          "3.19",
+          "3.26"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 15,
+        "gold": [
+          "4.41",
+          "4.44"
+        ],
+        "retrieved": [
+          "4.44",
+          "4.43",
+          "3.4",
+          "2.13"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 16,
+        "gold": [
+          "5.21"
+        ],
+        "retrieved": [
+          "5.19",
+          "5.21",
+          "5.16",
+          "1.41"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 17,
+        "gold": [
+          "5.44"
+        ],
+        "retrieved": [
+          "5.47",
+          "5.44",
+          "5.44",
+          "1.41"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 18,
+        "gold": [
+          "5.47"
+        ],
+        "retrieved": [
+          "5.47",
+          "5.44",
+          "5.44",
+          "1.41"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 19,
+        "gold": [
+          "6.3"
+        ],
+        "retrieved": [
+          "6.77",
+          "6.2",
+          "6.69",
+          "6.3"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 20,
+        "gold": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.11",
+          "6.12",
+          "6.13",
+          "6.14",
+          "6.15",
+          "6.16"
+        ],
+        "retrieved": [
+          "6.8",
+          "6.13",
+          "6.17",
+          "6.14"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 21,
+        "gold": [
+          "6.19"
+        ],
+        "retrieved": [
+          "8.12",
+          "4.41",
+          "4.5",
+          "8.11"
+        ],
+        "rank": null
+      },
+      {
+        "id": 22,
+        "gold": [
+          "7.20"
+        ],
+        "retrieved": [
+          "7.10",
+          "7.11",
+          "8.2",
+          "7.2"
+        ],
+        "rank": null
+      },
+      {
+        "id": 23,
+        "gold": [
+          "7.22"
+        ],
+        "retrieved": [
+          "8.10",
+          "7.10",
+          "8.2",
+          "8.5"
+        ],
+        "rank": null
+      },
+      {
+        "id": 24,
+        "gold": [
+          "7.24"
+        ],
+        "retrieved": [
+          "7.10",
+          "7.4",
+          "7.38",
+          "7.2"
+        ],
+        "rank": null
+      },
+      {
+        "id": 25,
+        "gold": [
+          "8.5"
+        ],
+        "retrieved": [
+          "8.10",
+          "8.5",
+          "8.4",
+          "8.13"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 26,
+        "gold": [
+          "8.12"
+        ],
+        "retrieved": [
+          "8.2",
+          "8.5",
+          "8.11",
+          "0.10"
+        ],
+        "rank": null
+      },
+      {
+        "id": 27,
+        "gold": [
+          "8.15"
+        ],
+        "retrieved": [
+          "8.15",
+          "8.2",
+          "8.14",
+          "8.10"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 28,
+        "gold": [
+          "0.14"
+        ],
+        "retrieved": [
+          "1.34",
+          "4.5",
+          "4.7",
+          "1.43"
+        ],
+        "rank": null
+      },
+      {
+        "id": 29,
+        "gold": [
+          "0.15",
+          "0.16"
+        ],
+        "retrieved": [
+          "1.34",
+          "0.19",
+          "6.74",
+          "1.50"
+        ],
+        "rank": null
+      },
+      {
+        "id": 30,
+        "gold": [
+          "0.19"
+        ],
+        "retrieved": [
+          "0.19",
+          "0.20",
+          "1.34",
+          "2.14"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "gold": [
+          "1.3"
+        ],
+        "retrieved": [
+          "1.3",
+          "5.6",
+          "2.5",
+          "7.34"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "gold": [
+          "1.5"
+        ],
+        "retrieved": [
+          "1.34",
+          "2.13",
+          "3.73",
+          "3.88"
+        ],
+        "rank": null
+      },
+      {
+        "id": 33,
+        "gold": [
+          "1.40"
+        ],
+        "retrieved": [
+          "1.41",
+          "5.16",
+          "5.47",
+          "1.40"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 34,
+        "gold": [
+          "2.33"
+        ],
+        "retrieved": [
+          "2.14",
+          "2.77",
+          "2.27",
+          "2.33"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 35,
+        "gold": [
+          "2.44"
+        ],
+        "retrieved": [
+          "2.39",
+          "2.38",
+          "2.39",
+          "2.42"
+        ],
+        "rank": null
+      },
+      {
+        "id": 36,
+        "gold": [
+          "2.52"
+        ],
+        "retrieved": [
+          "5.16",
+          "2.5",
+          "7.34",
+          "5.47"
+        ],
+        "rank": null
+      },
+      {
+        "id": 37,
+        "gold": [
+          "3.17"
+        ],
+        "retrieved": [
+          "4.44",
+          "3.13",
+          "2.13",
+          "4.59"
+        ],
+        "rank": null
+      },
+      {
+        "id": 38,
+        "gold": [
+          "3.19"
+        ],
+        "retrieved": [
+          "1.34",
+          "0.20",
+          "5.3",
+          "4.5"
+        ],
+        "rank": null
+      },
+      {
+        "id": 39,
+        "gold": [
+          "3.68"
+        ],
+        "retrieved": [
+          "3.72",
+          "4.29",
+          "4.28",
+          "3.73"
+        ],
+        "rank": null
+      },
+      {
+        "id": 40,
+        "gold": [
+          "4.2",
+          "4.4"
+        ],
+        "retrieved": [
+          "1.34",
+          "4.7",
+          "4.44",
+          "2.14"
+        ],
+        "rank": null
+      },
+      {
+        "id": 41,
+        "gold": [
+          "4.6"
+        ],
+        "retrieved": [
+          "1.34",
+          "3.88",
+          "4.7",
+          "4.5"
+        ],
+        "rank": null
+      },
+      {
+        "id": 42,
+        "gold": [
+          "4.41",
+          "4.44"
+        ],
+        "retrieved": [
+          "4.44",
+          "2.13",
+          "3.13",
+          "4.2"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 43,
+        "gold": [
+          "5.21"
+        ],
+        "retrieved": [
+          "5.19",
+          "5.21",
+          "5.47",
+          "5.16"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 44,
+        "gold": [
+          "5.44"
+        ],
+        "retrieved": [
+          "5.44",
+          "5.47",
+          "5.49",
+          "0.20"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "gold": [
+          "5.47"
+        ],
+        "retrieved": [
+          "1.41",
+          "8.2",
+          "5.49",
+          "8.12"
+        ],
+        "rank": null
+      },
+      {
+        "id": 46,
+        "gold": [
+          "6.3"
+        ],
+        "retrieved": [
+          "5.47",
+          "6.3",
+          "6.73",
+          "6.2"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 47,
+        "gold": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.11",
+          "6.12",
+          "6.13",
+          "6.14",
+          "6.15",
+          "6.16"
+        ],
+        "retrieved": [
+          "6.16",
+          "6.15",
+          "6.11",
+          "6.13"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 48,
+        "gold": [
+          "6.19"
+        ],
+        "retrieved": [
+          "1.41",
+          "6.45",
+          "6.47",
+          "6.46"
+        ],
+        "rank": null
+      },
+      {
+        "id": 49,
+        "gold": [
+          "7.20"
+        ],
+        "retrieved": [
+          "8.10",
+          "8.2",
+          "8.5",
+          "7.36"
+        ],
+        "rank": null
+      },
+      {
+        "id": 50,
+        "gold": [
+          "7.22"
+        ],
+        "retrieved": [
+          "7.41",
+          "7.54",
+          "2.56",
+          "5.28"
+        ],
+        "rank": null
+      },
+      {
+        "id": 51,
+        "gold": [
+          "7.24"
+        ],
+        "retrieved": [
+          "8.2",
+          "1.8",
+          "8.10",
+          "8.5"
+        ],
+        "rank": null
+      },
+      {
+        "id": 52,
+        "gold": [
+          "8.5"
+        ],
+        "retrieved": [
+          "8.5",
+          "8.2",
+          "8.11",
+          "8.12"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 53,
+        "gold": [
+          "8.12"
+        ],
+        "retrieved": [
+          "8.4",
+          "8.5",
+          "2.42",
+          "3.67"
+        ],
+        "rank": null
+      },
+      {
+        "id": 54,
+        "gold": [
+          "8.15"
+        ],
+        "retrieved": [
+          "8.2",
+          "8.5",
+          "1.34",
+          "0.20"
+        ],
+        "rank": null
+      },
+      {
+        "id": 55,
+        "gold": [
+          "0.26"
+        ],
+        "retrieved": [
+          "0.26",
+          "2.22",
+          "0.27",
+          "2.24"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 56,
+        "gold": [
+          "1.21"
+        ],
+        "retrieved": [
+          "1.30",
+          "3.82",
+          "3.81",
+          "4.34"
+        ],
+        "rank": null
+      },
+      {
+        "id": 57,
+        "gold": [
+          "2.75"
+        ],
+        "retrieved": [
+          "2.59",
+          "2.61",
+          "2.55",
+          "2.54"
+        ],
+        "rank": null
+      },
+      {
+        "id": 58,
+        "gold": [
+          "3.82"
+        ],
+        "retrieved": [
+          "8.2",
+          "8.12",
+          "1.37",
+          "4.41"
+        ],
+        "rank": null
+      },
+      {
+        "id": 59,
+        "gold": [
+          "4.53"
+        ],
+        "retrieved": [
+          "4.53",
+          "2.14",
+          "4.62",
+          "4.59"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "gold": [
+          "5.19"
+        ],
+        "retrieved": [
+          "5.19",
+          "5.16",
+          "5.18",
+          "5.19"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 61,
+        "gold": [
+          "6.2"
+        ],
+        "retrieved": [
+          "6.69",
+          "6.77",
+          "0.19",
+          "1.34"
+        ],
+        "rank": null
+      },
+      {
+        "id": 62,
+        "gold": [
+          "7.2"
+        ],
+        "retrieved": [
+          "1.34",
+          "7.26",
+          "0.20",
+          "7.2"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 63,
+        "gold": [
+          "8.14"
+        ],
+        "retrieved": [
+          "8.10",
+          "8.2",
+          "8.5",
+          "8.13"
+        ],
+        "rank": null
+      }
+    ],
+    "fusion": [
+      {
+        "id": 1,
+        "gold": [
+          "0.14"
+        ],
+        "retrieved": [
+          "0.15",
+          "0.14",
+          "0.16",
+          "4.7"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 2,
+        "gold": [
+          "0.15",
+          "0.16"
+        ],
+        "retrieved": [
+          "4.66",
+          "0.16",
+          "2.17",
+          "0.19"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 3,
+        "gold": [
+          "0.19"
+        ],
+        "retrieved": [
+          "0.19",
+          "4.66",
+          "0.14",
+          "0.16"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 4,
+        "gold": [
+          "1.3"
+        ],
+        "retrieved": [
+          "1.3",
+          "1.7",
+          "1.5",
+          "1.8"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 5,
+        "gold": [
+          "1.5"
+        ],
+        "retrieved": [
+          "3.82",
+          "3.71",
+          "3.80",
+          "3.81"
+        ],
+        "rank": null
+      },
+      {
+        "id": 6,
+        "gold": [
+          "1.40"
+        ],
+        "retrieved": [
+          "1.41",
+          "1.40",
+          "5.16",
+          "5.43"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 7,
+        "gold": [
+          "2.33"
+        ],
+        "retrieved": [
+          "2.33",
+          "2.29",
+          "2.35",
+          "2.27"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 8,
+        "gold": [
+          "2.44"
+        ],
+        "retrieved": [
+          "2.38",
+          "2.39",
+          "2.39",
+          "2.45"
+        ],
+        "rank": null
+      },
+      {
+        "id": 9,
+        "gold": [
+          "2.52"
+        ],
+        "retrieved": [
+          "2.52",
+          "2.59",
+          "2.52",
+          "2.53"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 10,
+        "gold": [
+          "3.17"
+        ],
+        "retrieved": [
+          "2.13",
+          "3.18",
+          "3.17",
+          "4.5"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 11,
+        "gold": [
+          "3.19"
+        ],
+        "retrieved": [
+          "3.25",
+          "3.19",
+          "3.18",
+          "3.24"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 12,
+        "gold": [
+          "3.68"
+        ],
+        "retrieved": [
+          "3.68",
+          "4.10",
+          "3.72",
+          "3.69"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 13,
+        "gold": [
+          "4.2",
+          "4.4"
+        ],
+        "retrieved": [
+          "4.4",
+          "2.14",
+          "4.44",
+          "4.2"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 14,
+        "gold": [
+          "4.6"
+        ],
+        "retrieved": [
+          "4.6",
+          "4.20",
+          "4.20",
+          "3.26"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 15,
+        "gold": [
+          "4.41",
+          "4.44"
+        ],
+        "retrieved": [
+          "2.13",
+          "4.44",
+          "4.43",
+          "3.4"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 16,
+        "gold": [
+          "5.21"
+        ],
+        "retrieved": [
+          "5.16",
+          "5.21",
+          "5.19",
+          "1.41"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 17,
+        "gold": [
+          "5.44"
+        ],
+        "retrieved": [
+          "5.44",
+          "1.41",
+          "5.43",
+          "5.47"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 18,
+        "gold": [
+          "5.47"
+        ],
+        "retrieved": [
+          "5.44",
+          "5.47",
+          "5.44",
+          "5.48"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 19,
+        "gold": [
+          "6.3"
+        ],
+        "retrieved": [
+          "6.3",
+          "6.2",
+          "6.3",
+          "6.73"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 20,
+        "gold": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.11",
+          "6.12",
+          "6.13",
+          "6.14",
+          "6.15",
+          "6.16"
+        ],
+        "retrieved": [
+          "6.8",
+          "6.13",
+          "6.12",
+          "6.17"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 21,
+        "gold": [
+          "6.19"
+        ],
+        "retrieved": [
+          "4.41",
+          "6.8",
+          "8.12",
+          "6.21"
+        ],
+        "rank": null
+      },
+      {
+        "id": 22,
+        "gold": [
+          "7.20"
+        ],
+        "retrieved": [
+          "7.11",
+          "7.10",
+          "8.8",
+          "7.16"
+        ],
+        "rank": null
+      },
+      {
+        "id": 23,
+        "gold": [
+          "7.22"
+        ],
+        "retrieved": [
+          "7.10",
+          "6.78",
+          "7.22",
+          "7.11"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 24,
+        "gold": [
+          "7.24"
+        ],
+        "retrieved": [
+          "7.10",
+          "7.24",
+          "7.11",
+          "6.78"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 25,
+        "gold": [
+          "8.5"
+        ],
+        "retrieved": [
+          "8.4",
+          "8.5",
+          "8.10",
+          "8.7"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 26,
+        "gold": [
+          "8.12"
+        ],
+        "retrieved": [
+          "8.12",
+          "8.5",
+          "8.3",
+          "0.10"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 27,
+        "gold": [
+          "8.15"
+        ],
+        "retrieved": [
+          "8.15",
+          "8.14",
+          "0.13",
+          "0.5"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 28,
+        "gold": [
+          "0.14"
+        ],
+        "retrieved": [
+          "1.43",
+          "2.15",
+          "1.50",
+          "3.3"
+        ],
+        "rank": null
+      },
+      {
+        "id": 29,
+        "gold": [
+          "0.15",
+          "0.16"
+        ],
+        "retrieved": [
+          "1.34",
+          "3.3",
+          "4.41",
+          "1.43"
+        ],
+        "rank": null
+      },
+      {
+        "id": 30,
+        "gold": [
+          "0.19"
+        ],
+        "retrieved": [
+          "0.19",
+          "0.20",
+          "6.73",
+          "4.66"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "gold": [
+          "1.3"
+        ],
+        "retrieved": [
+          "1.3",
+          "1.7",
+          "2.92",
+          "0.5"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "gold": [
+          "1.5"
+        ],
+        "retrieved": [
+          "4.16",
+          "3.88",
+          "3.67",
+          "4.34"
+        ],
+        "rank": null
+      },
+      {
+        "id": 33,
+        "gold": [
+          "1.40"
+        ],
+        "retrieved": [
+          "1.41",
+          "5.16",
+          "1.40",
+          "5.47"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 34,
+        "gold": [
+          "2.33"
+        ],
+        "retrieved": [
+          "2.27",
+          "2.14",
+          "2.77",
+          "2.33"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 35,
+        "gold": [
+          "2.44"
+        ],
+        "retrieved": [
+          "2.38",
+          "2.39",
+          "2.45",
+          "2.42"
+        ],
+        "rank": null
+      },
+      {
+        "id": 36,
+        "gold": [
+          "2.52"
+        ],
+        "retrieved": [
+          "2.42",
+          "5.16",
+          "5.49",
+          "2.5"
+        ],
+        "rank": null
+      },
+      {
+        "id": 37,
+        "gold": [
+          "3.17"
+        ],
+        "retrieved": [
+          "3.13",
+          "4.2",
+          "4.27",
+          "3.18"
+        ],
+        "rank": null
+      },
+      {
+        "id": 38,
+        "gold": [
+          "3.19"
+        ],
+        "retrieved": [
+          "3.13",
+          "4.9",
+          "3.80",
+          "1.30"
+        ],
+        "rank": null
+      },
+      {
+        "id": 39,
+        "gold": [
+          "3.68"
+        ],
+        "retrieved": [
+          "3.72",
+          "4.16",
+          "3.73",
+          "4.28"
+        ],
+        "rank": null
+      },
+      {
+        "id": 40,
+        "gold": [
+          "4.2",
+          "4.4"
+        ],
+        "retrieved": [
+          "4.4",
+          "4.7",
+          "3.88",
+          "4.9"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "gold": [
+          "4.6"
+        ],
+        "retrieved": [
+          "4.6",
+          "4.20",
+          "4.2",
+          "4.6"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "gold": [
+          "4.41",
+          "4.44"
+        ],
+        "retrieved": [
+          "3.13",
+          "3.4",
+          "5.4",
+          "4.44"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 43,
+        "gold": [
+          "5.21"
+        ],
+        "retrieved": [
+          "5.21",
+          "5.19",
+          "5.16",
+          "5.19"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 44,
+        "gold": [
+          "5.44"
+        ],
+        "retrieved": [
+          "5.44",
+          "1.40",
+          "5.49",
+          "5.44"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "gold": [
+          "5.47"
+        ],
+        "retrieved": [
+          "1.41",
+          "6.1",
+          "8.12",
+          "6.73"
+        ],
+        "rank": null
+      },
+      {
+        "id": 46,
+        "gold": [
+          "6.3"
+        ],
+        "retrieved": [
+          "6.3",
+          "1.41",
+          "6.8",
+          "5.15"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 47,
+        "gold": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.11",
+          "6.12",
+          "6.13",
+          "6.14",
+          "6.15",
+          "6.16"
+        ],
+        "retrieved": [
+          "6.8",
+          "6.13",
+          "6.9",
+          "5.49"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 48,
+        "gold": [
+          "6.19"
+        ],
+        "retrieved": [
+          "1.41",
+          "1.40",
+          "6.31",
+          "6.24"
+        ],
+        "rank": null
+      },
+      {
+        "id": 49,
+        "gold": [
+          "7.20"
+        ],
+        "retrieved": [
+          "8.10",
+          "7.42",
+          "7.10",
+          "7.36"
+        ],
+        "rank": null
+      },
+      {
+        "id": 50,
+        "gold": [
+          "7.22"
+        ],
+        "retrieved": [
+          "7.53",
+          "7.46",
+          "7.41",
+          "6.78"
+        ],
+        "rank": null
+      },
+      {
+        "id": 51,
+        "gold": [
+          "7.24"
+        ],
+        "retrieved": [
+          "1.8",
+          "7.24",
+          "7.10",
+          "6.22"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 52,
+        "gold": [
+          "8.5"
+        ],
+        "retrieved": [
+          "8.12",
+          "8.13",
+          "8.5",
+          "1.6"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 53,
+        "gold": [
+          "8.12"
+        ],
+        "retrieved": [
+          "8.4",
+          "3.67",
+          "8.5",
+          "8.7"
+        ],
+        "rank": null
+      },
+      {
+        "id": 54,
+        "gold": [
+          "8.15"
+        ],
+        "retrieved": [
+          "8.2",
+          "8.13",
+          "8.5",
+          "1.37"
+        ],
+        "rank": null
+      },
+      {
+        "id": 55,
+        "gold": [
+          "0.26"
+        ],
+        "retrieved": [
+          "0.26",
+          "0.27",
+          "2.24",
+          "2.22"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 56,
+        "gold": [
+          "1.21"
+        ],
+        "retrieved": [
+          "1.30",
+          "3.81",
+          "3.80",
+          "1.22"
+        ],
+        "rank": null
+      },
+      {
+        "id": 57,
+        "gold": [
+          "2.75"
+        ],
+        "retrieved": [
+          "2.54",
+          "2.55",
+          "2.61",
+          "2.59"
+        ],
+        "rank": null
+      },
+      {
+        "id": 58,
+        "gold": [
+          "3.82"
+        ],
+        "retrieved": [
+          "1.30",
+          "3.13",
+          "1.37",
+          "7.26"
+        ],
+        "rank": null
+      },
+      {
+        "id": 59,
+        "gold": [
+          "4.53"
+        ],
+        "retrieved": [
+          "4.53",
+          "2.32",
+          "4.54",
+          "4.62"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "gold": [
+          "5.19"
+        ],
+        "retrieved": [
+          "5.19",
+          "5.16",
+          "5.18",
+          "5.17"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 61,
+        "gold": [
+          "6.2"
+        ],
+        "retrieved": [
+          "6.69",
+          "6.70",
+          "6.77",
+          "6.2"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 62,
+        "gold": [
+          "7.2"
+        ],
+        "retrieved": [
+          "5.1",
+          "7.26",
+          "7.2",
+          "8.1"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 63,
+        "gold": [
+          "8.14"
+        ],
+        "retrieved": [
+          "8.2",
+          "8.14",
+          "8.5",
+          "8.10"
+        ],
+        "rank": 2
+      }
+    ],
+    "interleave": [
+      {
+        "id": 1,
+        "gold": [
+          "0.14"
+        ],
+        "retrieved": [
+          "0.14",
+          "1.34",
+          "0.14",
+          "0.19"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 2,
+        "gold": [
+          "0.15",
+          "0.16"
+        ],
+        "retrieved": [
+          "0.18",
+          "0.20",
+          "0.16",
+          "6.73"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 3,
+        "gold": [
+          "0.19"
+        ],
+        "retrieved": [
+          "0.19",
+          "1.34",
+          "4.66",
+          "0.14"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 4,
+        "gold": [
+          "1.3"
+        ],
+        "retrieved": [
+          "1.3",
+          "2.5",
+          "1.7",
+          "7.34"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 5,
+        "gold": [
+          "1.5"
+        ],
+        "retrieved": [
+          "1.5",
+          "3.73",
+          "3.82",
+          "1.21"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 6,
+        "gold": [
+          "1.40"
+        ],
+        "retrieved": [
+          "1.41",
+          "1.34",
+          "1.40",
+          "0.19"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 7,
+        "gold": [
+          "2.33"
+        ],
+        "retrieved": [
+          "2.33",
+          "2.10",
+          "2.35",
+          "1.50"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 8,
+        "gold": [
+          "2.44"
+        ],
+        "retrieved": [
+          "2.39",
+          "2.39",
+          "2.38",
+          "2.33"
+        ],
+        "rank": null
+      },
+      {
+        "id": 9,
+        "gold": [
+          "2.52"
+        ],
+        "retrieved": [
+          "2.52",
+          "2.59",
+          "2.53",
+          "2.52"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 10,
+        "gold": [
+          "3.17"
+        ],
+        "retrieved": [
+          "3.17",
+          "4.44",
+          "3.18",
+          "1.34"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 11,
+        "gold": [
+          "3.19"
+        ],
+        "retrieved": [
+          "3.19",
+          "3.25",
+          "3.56",
+          "3.18"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 12,
+        "gold": [
+          "3.68"
+        ],
+        "retrieved": [
+          "3.68",
+          "3.72",
+          "4.10",
+          "3.73"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 13,
+        "gold": [
+          "4.2",
+          "4.4"
+        ],
+        "retrieved": [
+          "4.4",
+          "1.34",
+          "4.44",
+          "2.14"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 14,
+        "gold": [
+          "4.6"
+        ],
+        "retrieved": [
+          "4.6",
+          "4.20",
+          "4.6",
+          "3.19"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 15,
+        "gold": [
+          "4.41",
+          "4.44"
+        ],
+        "retrieved": [
+          "2.13",
+          "4.44",
+          "4.44",
+          "4.43"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 16,
+        "gold": [
+          "5.21"
+        ],
+        "retrieved": [
+          "5.16",
+          "5.19",
+          "5.21",
+          "1.41"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 17,
+        "gold": [
+          "5.44"
+        ],
+        "retrieved": [
+          "5.43",
+          "5.47",
+          "5.15",
+          "5.44"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 18,
+        "gold": [
+          "5.47"
+        ],
+        "retrieved": [
+          "5.44",
+          "5.47",
+          "5.44",
+          "1.41"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 19,
+        "gold": [
+          "6.3"
+        ],
+        "retrieved": [
+          "6.3",
+          "6.77",
+          "6.3",
+          "6.2"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 20,
+        "gold": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.11",
+          "6.12",
+          "6.13",
+          "6.14",
+          "6.15",
+          "6.16"
+        ],
+        "retrieved": [
+          "6.8",
+          "6.13",
+          "6.9",
+          "6.17"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 21,
+        "gold": [
+          "6.19"
+        ],
+        "retrieved": [
+          "6.20",
+          "8.12",
+          "4.3",
+          "4.41"
+        ],
+        "rank": null
+      },
+      {
+        "id": 22,
+        "gold": [
+          "7.20"
+        ],
+        "retrieved": [
+          "7.19",
+          "7.10",
+          "7.11",
+          "8.2"
+        ],
+        "rank": null
+      },
+      {
+        "id": 23,
+        "gold": [
+          "7.22"
+        ],
+        "retrieved": [
+          "7.22",
+          "8.10",
+          "7.22",
+          "7.10"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 24,
+        "gold": [
+          "7.24"
+        ],
+        "retrieved": [
+          "7.24",
+          "7.10",
+          "1.8",
+          "7.4"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 25,
+        "gold": [
+          "8.5"
+        ],
+        "retrieved": [
+          "8.4",
+          "8.10",
+          "8.5",
+          "8.13"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 26,
+        "gold": [
+          "8.12"
+        ],
+        "retrieved": [
+          "8.12",
+          "8.2",
+          "6.8",
+          "8.5"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 27,
+        "gold": [
+          "8.15"
+        ],
+        "retrieved": [
+          "8.17",
+          "8.15",
+          "8.16",
+          "8.2"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 28,
+        "gold": [
+          "0.14"
+        ],
+        "retrieved": [
+          "1.50",
+          "1.34",
+          "1.43",
+          "4.5"
+        ],
+        "rank": null
+      },
+      {
+        "id": 29,
+        "gold": [
+          "0.15",
+          "0.16"
+        ],
+        "retrieved": [
+          "3.6",
+          "1.34",
+          "4.7",
+          "0.19"
+        ],
+        "rank": null
+      },
+      {
+        "id": 30,
+        "gold": [
+          "0.19"
+        ],
+        "retrieved": [
+          "0.19",
+          "0.20",
+          "6.77",
+          "1.34"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "gold": [
+          "1.3"
+        ],
+        "retrieved": [
+          "1.3",
+          "5.6",
+          "1.7",
+          "2.5"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "gold": [
+          "1.5"
+        ],
+        "retrieved": [
+          "4.16",
+          "1.34",
+          "3.28",
+          "2.13"
+        ],
+        "rank": null
+      },
+      {
+        "id": 33,
+        "gold": [
+          "1.40"
+        ],
+        "retrieved": [
+          "1.41",
+          "5.16",
+          "1.40",
+          "5.47"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 34,
+        "gold": [
+          "2.33"
+        ],
+        "retrieved": [
+          "2.27",
+          "2.14",
+          "2.33",
+          "2.77"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 35,
+        "gold": [
+          "2.44"
+        ],
+        "retrieved": [
+          "2.44",
+          "2.39",
+          "2.38",
+          "2.39"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "gold": [
+          "2.52"
+        ],
+        "retrieved": [
+          "2.22",
+          "5.16",
+          "5.50",
+          "2.5"
+        ],
+        "rank": null
+      },
+      {
+        "id": 37,
+        "gold": [
+          "3.17"
+        ],
+        "retrieved": [
+          "3.17",
+          "4.44",
+          "3.18",
+          "3.13"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 38,
+        "gold": [
+          "3.19"
+        ],
+        "retrieved": [
+          "3.23",
+          "1.34",
+          "3.20",
+          "0.20"
+        ],
+        "rank": null
+      },
+      {
+        "id": 39,
+        "gold": [
+          "3.68"
+        ],
+        "retrieved": [
+          "4.30",
+          "3.72",
+          "4.18",
+          "4.29"
+        ],
+        "rank": null
+      },
+      {
+        "id": 40,
+        "gold": [
+          "4.2",
+          "4.4"
+        ],
+        "retrieved": [
+          "4.4",
+          "1.34",
+          "4.16",
+          "4.7"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "gold": [
+          "4.6"
+        ],
+        "retrieved": [
+          "4.6",
+          "1.34",
+          "4.6",
+          "3.88"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "gold": [
+          "4.41",
+          "4.44"
+        ],
+        "retrieved": [
+          "2.85",
+          "4.44",
+          "2.86",
+          "2.13"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 43,
+        "gold": [
+          "5.21"
+        ],
+        "retrieved": [
+          "3.59",
+          "5.19",
+          "5.21",
+          "5.47"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 44,
+        "gold": [
+          "5.44"
+        ],
+        "retrieved": [
+          "5.44",
+          "5.47",
+          "1.40",
+          "5.49"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "gold": [
+          "5.47"
+        ],
+        "retrieved": [
+          "2.9",
+          "1.41",
+          "6.20",
+          "8.2"
+        ],
+        "rank": null
+      },
+      {
+        "id": 46,
+        "gold": [
+          "6.3"
+        ],
+        "retrieved": [
+          "8.6",
+          "5.47",
+          "1.41",
+          "6.3"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 47,
+        "gold": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.11",
+          "6.12",
+          "6.13",
+          "6.14",
+          "6.15",
+          "6.16"
+        ],
+        "retrieved": [
+          "5.49",
+          "6.16",
+          "6.8",
+          "6.15"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 48,
+        "gold": [
+          "6.19"
+        ],
+        "retrieved": [
+          "1.41",
+          "6.45",
+          "3.14",
+          "6.47"
+        ],
+        "rank": null
+      },
+      {
+        "id": 49,
+        "gold": [
+          "7.20"
+        ],
+        "retrieved": [
+          "3.74",
+          "8.10",
+          "3.75",
+          "8.2"
+        ],
+        "rank": null
+      },
+      {
+        "id": 50,
+        "gold": [
+          "7.22"
+        ],
+        "retrieved": [
+          "7.20",
+          "7.41",
+          "7.20",
+          "7.54"
+        ],
+        "rank": null
+      },
+      {
+        "id": 51,
+        "gold": [
+          "7.24"
+        ],
+        "retrieved": [
+          "7.24",
+          "8.2",
+          "1.8",
+          "8.10"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "gold": [
+          "8.5"
+        ],
+        "retrieved": [
+          "2.9",
+          "8.5",
+          "2.12",
+          "8.2"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 53,
+        "gold": [
+          "8.12"
+        ],
+        "retrieved": [
+          "3.67",
+          "8.4",
+          "3.66",
+          "8.5"
+        ],
+        "rank": null
+      },
+      {
+        "id": 54,
+        "gold": [
+          "8.15"
+        ],
+        "retrieved": [
+          "7.10",
+          "8.2",
+          "8.13",
+          "8.5"
+        ],
+        "rank": null
+      },
+      {
+        "id": 55,
+        "gold": [
+          "0.26"
+        ],
+        "retrieved": [
+          "0.26",
+          "2.22",
+          "0.27",
+          "2.24"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 56,
+        "gold": [
+          "1.21"
+        ],
+        "retrieved": [
+          "1.30",
+          "3.82",
+          "7.30",
+          "3.81"
+        ],
+        "rank": null
+      },
+      {
+        "id": 57,
+        "gold": [
+          "2.75"
+        ],
+        "retrieved": [
+          "2.60",
+          "2.59",
+          "2.54",
+          "2.61"
+        ],
+        "rank": null
+      },
+      {
+        "id": 58,
+        "gold": [
+          "3.82"
+        ],
+        "retrieved": [
+          "3.17",
+          "8.2",
+          "1.30",
+          "8.12"
+        ],
+        "rank": null
+      },
+      {
+        "id": 59,
+        "gold": [
+          "4.53"
+        ],
+        "retrieved": [
+          "4.53",
+          "2.14",
+          "2.32",
+          "4.62"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "gold": [
+          "5.19"
+        ],
+        "retrieved": [
+          "5.19",
+          "5.16",
+          "5.50",
+          "5.18"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 61,
+        "gold": [
+          "6.2"
+        ],
+        "retrieved": [
+          "6.70",
+          "6.69",
+          "6.76",
+          "6.77"
+        ],
+        "rank": null
+      },
+      {
+        "id": 62,
+        "gold": [
+          "7.2"
+        ],
+        "retrieved": [
+          "1.33",
+          "1.34",
+          "4.31",
+          "7.26"
+        ],
+        "rank": null
+      },
+      {
+        "id": 63,
+        "gold": [
+          "8.14"
+        ],
+        "retrieved": [
+          "8.14",
+          "8.10",
+          "7.22",
+          "8.2"
+        ],
+        "rank": 1
+      }
+    ],
+    "rerank": [
+      {
+        "id": 1,
+        "gold": [
+          "0.14"
+        ],
+        "retrieved": [
+          "0.18",
+          "0.14",
+          "0.14",
+          "0.15"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 2,
+        "gold": [
+          "0.15",
+          "0.16"
+        ],
+        "retrieved": [
+          "0.18",
+          "0.16",
+          "1.38",
+          "7.29"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 3,
+        "gold": [
+          "0.19"
+        ],
+        "retrieved": [
+          "0.19",
+          "4.66",
+          "0.4",
+          "0.16"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 4,
+        "gold": [
+          "1.3"
+        ],
+        "retrieved": [
+          "3.27",
+          "1.3",
+          "1.7",
+          "6.23"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 5,
+        "gold": [
+          "1.5"
+        ],
+        "retrieved": [
+          "3.71",
+          "1.5",
+          "3.82",
+          "3.80"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 6,
+        "gold": [
+          "1.40"
+        ],
+        "retrieved": [
+          "5.18",
+          "1.41",
+          "1.40",
+          "5.16"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 7,
+        "gold": [
+          "2.33"
+        ],
+        "retrieved": [
+          "2.61",
+          "2.33",
+          "2.35",
+          "2.29"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 8,
+        "gold": [
+          "2.44"
+        ],
+        "retrieved": [
+          "2.39",
+          "2.38",
+          "2.44",
+          "2.39"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 9,
+        "gold": [
+          "2.52"
+        ],
+        "retrieved": [
+          "2.74",
+          "2.52",
+          "2.53",
+          "2.51"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 10,
+        "gold": [
+          "3.17"
+        ],
+        "retrieved": [
+          "3.17",
+          "3.18",
+          "3.17",
+          "3.13"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 11,
+        "gold": [
+          "3.19"
+        ],
+        "retrieved": [
+          "3.19",
+          "3.56",
+          "3.25",
+          "3.19"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 12,
+        "gold": [
+          "3.68"
+        ],
+        "retrieved": [
+          "3.68",
+          "4.10",
+          "3.69",
+          "3.68"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 13,
+        "gold": [
+          "4.2",
+          "4.4"
+        ],
+        "retrieved": [
+          "4.4",
+          "4.44",
+          "4.2",
+          "4.43"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 14,
+        "gold": [
+          "4.6"
+        ],
+        "retrieved": [
+          "4.6",
+          "4.6",
+          "4.20",
+          "4.20"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 15,
+        "gold": [
+          "4.41",
+          "4.44"
+        ],
+        "retrieved": [
+          "4.41",
+          "2.13",
+          "4.44",
+          "2.74"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 16,
+        "gold": [
+          "5.21"
+        ],
+        "retrieved": [
+          "6.69",
+          "5.16",
+          "5.21",
+          "6.71"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 17,
+        "gold": [
+          "5.44"
+        ],
+        "retrieved": [
+          "5.16",
+          "5.43",
+          "5.15",
+          "5.44"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 18,
+        "gold": [
+          "5.47"
+        ],
+        "retrieved": [
+          "5.47",
+          "5.44",
+          "5.44",
+          "5.48"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 19,
+        "gold": [
+          "6.3"
+        ],
+        "retrieved": [
+          "6.5",
+          "6.3",
+          "6.3",
+          "6.2"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 20,
+        "gold": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.11",
+          "6.12",
+          "6.13",
+          "6.14",
+          "6.15",
+          "6.16"
+        ],
+        "retrieved": [
+          "6.9",
+          "6.8",
+          "6.10",
+          "6.15"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 21,
+        "gold": [
+          "6.19"
+        ],
+        "retrieved": [
+          "4.3",
+          "6.20",
+          "6.19",
+          "6.18"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 22,
+        "gold": [
+          "7.20"
+        ],
+        "retrieved": [
+          "7.16",
+          "7.19",
+          "7.11",
+          "7.20"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 23,
+        "gold": [
+          "7.22"
+        ],
+        "retrieved": [
+          "7.22",
+          "7.22",
+          "7.53",
+          "6.78"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 24,
+        "gold": [
+          "7.24"
+        ],
+        "retrieved": [
+          "7.24",
+          "1.8",
+          "6.78",
+          "7.10"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 25,
+        "gold": [
+          "8.5"
+        ],
+        "retrieved": [
+          "8.10",
+          "8.4",
+          "8.5",
+          "8.7"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 26,
+        "gold": [
+          "8.12"
+        ],
+        "retrieved": [
+          "6.10",
+          "8.12",
+          "6.8",
+          "8.18"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 27,
+        "gold": [
+          "8.15"
+        ],
+        "retrieved": [
+          "8.14",
+          "8.17",
+          "8.15",
+          "8.16"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 28,
+        "gold": [
+          "0.14"
+        ],
+        "retrieved": [
+          "2.34",
+          "1.50",
+          "1.43",
+          "2.15"
+        ],
+        "rank": null
+      },
+      {
+        "id": 29,
+        "gold": [
+          "0.15",
+          "0.16"
+        ],
+        "retrieved": [
+          "4.2",
+          "3.6",
+          "4.7",
+          "2.17"
+        ],
+        "rank": null
+      },
+      {
+        "id": 30,
+        "gold": [
+          "0.19"
+        ],
+        "retrieved": [
+          "0.19",
+          "6.77",
+          "6.73",
+          "6.69"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "gold": [
+          "1.3"
+        ],
+        "retrieved": [
+          "7.44",
+          "1.3",
+          "1.7",
+          "3.28"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 32,
+        "gold": [
+          "1.5"
+        ],
+        "retrieved": [
+          "4.16",
+          "3.28",
+          "6.51",
+          "3.27"
+        ],
+        "rank": null
+      },
+      {
+        "id": 33,
+        "gold": [
+          "1.40"
+        ],
+        "retrieved": [
+          "1.41",
+          "5.16",
+          "1.40",
+          "2.51"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 34,
+        "gold": [
+          "2.33"
+        ],
+        "retrieved": [
+          "2.88",
+          "2.27",
+          "2.33",
+          "2.77"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 35,
+        "gold": [
+          "2.44"
+        ],
+        "retrieved": [
+          "2.44",
+          "2.38",
+          "2.45",
+          "2.39"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "gold": [
+          "2.52"
+        ],
+        "retrieved": [
+          "0.25",
+          "2.22",
+          "5.50",
+          "4.52"
+        ],
+        "rank": null
+      },
+      {
+        "id": 37,
+        "gold": [
+          "3.17"
+        ],
+        "retrieved": [
+          "3.17",
+          "3.18",
+          "3.17",
+          "7.30"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 38,
+        "gold": [
+          "3.19"
+        ],
+        "retrieved": [
+          "3.18",
+          "3.23",
+          "3.20",
+          "4.9"
+        ],
+        "rank": null
+      },
+      {
+        "id": 39,
+        "gold": [
+          "3.68"
+        ],
+        "retrieved": [
+          "4.30",
+          "4.18",
+          "4.16",
+          "3.68"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 40,
+        "gold": [
+          "4.2",
+          "4.4"
+        ],
+        "retrieved": [
+          "4.4",
+          "4.16",
+          "4.18",
+          "4.17"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "gold": [
+          "4.6"
+        ],
+        "retrieved": [
+          "4.20",
+          "4.6",
+          "4.6",
+          "2.87"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 42,
+        "gold": [
+          "4.41",
+          "4.44"
+        ],
+        "retrieved": [
+          "2.85",
+          "2.86",
+          "2.92",
+          "2.87"
+        ],
+        "rank": null
+      },
+      {
+        "id": 43,
+        "gold": [
+          "5.21"
+        ],
+        "retrieved": [
+          "8.6",
+          "3.59",
+          "5.21",
+          "5.19"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 44,
+        "gold": [
+          "5.44"
+        ],
+        "retrieved": [
+          "5.44",
+          "1.40",
+          "5.44",
+          "5.49"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "gold": [
+          "5.47"
+        ],
+        "retrieved": [
+          "2.9",
+          "6.20",
+          "3.5",
+          "6.1"
+        ],
+        "rank": null
+      },
+      {
+        "id": 46,
+        "gold": [
+          "6.3"
+        ],
+        "retrieved": [
+          "8.6",
+          "1.41",
+          "6.8",
+          "6.3"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 47,
+        "gold": [
+          "6.8",
+          "6.9",
+          "6.10",
+          "6.11",
+          "6.12",
+          "6.13",
+          "6.14",
+          "6.15",
+          "6.16"
+        ],
+        "retrieved": [
+          "6.21",
+          "5.49",
+          "6.8",
+          "6.9"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 48,
+        "gold": [
+          "6.19"
+        ],
+        "retrieved": [
+          "6.31",
+          "1.41",
+          "3.14",
+          "6.8"
+        ],
+        "rank": null
+      },
+      {
+        "id": 49,
+        "gold": [
+          "7.20"
+        ],
+        "retrieved": [
+          "7.22",
+          "3.74",
+          "3.75",
+          "3.80"
+        ],
+        "rank": null
+      },
+      {
+        "id": 50,
+        "gold": [
+          "7.22"
+        ],
+        "retrieved": [
+          "7.32",
+          "7.20",
+          "7.20",
+          "7.19"
+        ],
+        "rank": null
+      },
+      {
+        "id": 51,
+        "gold": [
+          "7.24"
+        ],
+        "retrieved": [
+          "7.24",
+          "1.8",
+          "1.7",
+          "7.10"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "gold": [
+          "8.5"
+        ],
+        "retrieved": [
+          "2.9",
+          "2.12",
+          "8.13",
+          "1.20"
+        ],
+        "rank": null
+      },
+      {
+        "id": 53,
+        "gold": [
+          "8.12"
+        ],
+        "retrieved": [
+          "8.5",
+          "3.67",
+          "8.4",
+          "3.66"
+        ],
+        "rank": null
+      },
+      {
+        "id": 54,
+        "gold": [
+          "8.15"
+        ],
+        "retrieved": [
+          "7.32",
+          "7.10",
+          "8.2",
+          "8.13"
+        ],
+        "rank": null
+      },
+      {
+        "id": 55,
+        "gold": [
+          "0.26"
+        ],
+        "retrieved": [
+          "0.26",
+          "0.27",
+          "5.18",
+          "2.24"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 56,
+        "gold": [
+          "1.21"
+        ],
+        "retrieved": [
+          "1.30",
+          "7.30",
+          "1.21",
+          "1.22"
+        ],
+        "rank": 3
+      },
+      {
+        "id": 57,
+        "gold": [
+          "2.75"
+        ],
+        "retrieved": [
+          "2.66",
+          "2.60",
+          "2.54",
+          "2.75"
+        ],
+        "rank": 4
+      },
+      {
+        "id": 58,
+        "gold": [
+          "3.82"
+        ],
+        "retrieved": [
+          "1.19",
+          "3.17",
+          "1.30",
+          "5.51"
+        ],
+        "rank": null
+      },
+      {
+        "id": 59,
+        "gold": [
+          "4.53"
+        ],
+        "retrieved": [
+          "4.56",
+          "4.53",
+          "2.32",
+          "3.18"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 60,
+        "gold": [
+          "5.19"
+        ],
+        "retrieved": [
+          "5.18",
+          "5.19",
+          "5.16",
+          "5.50"
+        ],
+        "rank": 2
+      },
+      {
+        "id": 61,
+        "gold": [
+          "6.2"
+        ],
+        "retrieved": [
+          "6.2",
+          "6.70",
+          "6.69",
+          "6.76"
+        ],
+        "rank": 1
+      },
+      {
+        "id": 62,
+        "gold": [
+          "7.2"
+        ],
+        "retrieved": [
+          "2.12",
+          "1.33",
+          "4.31",
+          "2.41"
+        ],
+        "rank": null
+      },
+      {
+        "id": 63,
+        "gold": [
+          "8.14"
+        ],
+        "retrieved": [
+          "6.24",
+          "8.14",
+          "7.22",
+          "8.6"
+        ],
+        "rank": 2
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
-# Petal · Socratic tutor for any pdf you give
+# Petal · A local study tutor for course PDFs
 
-Upload a course folder, explore its concepts, and take a short quiz. Petal remembers the answers and suggests a topic for the next study session. It runs locally with Ollama, FastAPI and SQLite.
+Ask questions about your lecture slides, check the pages behind an explanation, and practice with short quizzes. Petal uses your quiz history to suggest what to review next. It runs locally for one learner with Ollama, FastAPI and SQLite.
 
-[System design](docs/architecture.md) · [Experiments and results](docs/experiments.md) · [Engineering decisions](decisions.md)
+[System design](docs/architecture.md) · [Experiments and results](docs/experiments.md) · [Engineering decisions](decisions.md) · [Interview walkthrough](docs/interview.md)
 
 ## Run locally
 
@@ -24,6 +24,14 @@ Open [Petal](http://localhost:8000/) after [readiness](http://localhost:8000/rea
 4. Open **Learning progress**. Review your recent answers, due topics and estimated mastery. Select a row to practice. Every submitted answer is saved even if the round is closed early.
 
 **Limitations.** The networking graph uses authored prerequisite suggestions and scenario questions. Other courses use TF-IDF terms, page overlap, reading order and fill-in-the-blank questions. At least two usable items are needed. Scanned pages need OCR. Extracted formulas, diagrams and inferred prerequisites may be incomplete. The mastery model uses assumed parameters and repeated questions can inflate estimates.
+
+Generic quizzes skip repeated answers, ambiguous blanks and passages with too little context. Older folder uploads refresh their questions in memory on first use. Restart any quiz that was open during an upgrade.
+
+## Retrieval quality
+
+On nine Computer Networks PDFs, MiniLM retrieved a labeled page in the first four chunks for **27/27 direct questions and 15/27 conversational paraphrases**. The largest open issue is finding the right slide when a learner lacks the technical vocabulary. See the [paired benchmark](docs/experiments.md#computer-networks) for comparisons and limitations.
+
+A [five-way comparison](docs/experiments.md#query-rewriting-and-reranking) across 63 questions found no consistent gain from local Llama 3.2 query rewriting or reranking. Petal keeps the original MiniLM search and avoids the extra model call.
 
 ## Data and privacy
 

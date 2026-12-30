@@ -1,6 +1,54 @@
 # Experiments and reproducibility
 
-These reports describe the original probability benchmark. Run commands at the repository root. Reproducing model runs requires the matching original PDF and index. The saved evaluations can be inspected without them.
+## Computer Networks
+
+The [54 queries](../evaluation/networking.tsv) cover 27 topics across nine lecture PDFs (562 pages, 644 chunks). Each row starts with acceptable lecture.page references, using one-based PDF pages. The second half paraphrases the first half in order. Hit@4 counts questions with a labeled page among the first four chunks. MRR@4 averages reciprocal first-hit rank, assigning zero to misses.
+
+| Retriever | Direct hits | Paraphrase hits | Overall Hit@4 | MRR@4 |
+| --- | ---: | ---: | ---: | ---: |
+| MiniLM + FAISS | 27/27 | 15/27 | 77.8% | 0.579 |
+| BM25 | 23/27 | 6/27 | 53.7% | 0.444 |
+| Reciprocal rank fusion | 25/27 | 12/27 | 68.5% | 0.574 |
+
+Direct labels came from slide inspection before ranking. Paraphrases were authored after inspecting direct results. These pairs share labels and are exploratory. Other pages may also be useful. Scores measure page retrieval only. [Saved predictions](../results/networking.json) include input hashes and per-query ranks.
+
+With the original files under `data/raw_pdfs/computernetworks/` and native dependencies installed, rebuild in a separate checkout to preserve your active index. The evaluator checks file identities against the saved report.
+
+```bash
+python -m scripts.index_data
+python -m scripts.eval_networking > networking-repeat.json
+```
+
+The graph has 21 concepts, 21 questions and 20 prerequisite edges. All endpoints exist and the graph is acyclic. Spot checks after cue scoring place TCP on lecture 4 page 2, HTTP on lecture 2 page 33 and DNS on lecture 2 page 52. Independent review of instructional quality remains open.
+
+## Query rewriting and reranking
+
+We added [nine questions](../evaluation/networking_fresh.tsv), one per lecture, before scoring. They use different page labels from the original pairs. These are authored questions from the same decks, including one about grading. The fresh set is exploratory and its baseline was visible before the reranker ran.
+
+Each cell shows **hits in four chunks / MRR@4**. All searches use the same MiniLM index.
+
+| Strategy | Direct (27) | Paraphrased (27) | Fresh (9) |
+| --- | ---: | ---: | ---: |
+| Original | 27 / .765 | 15 / .392 | 6 / .519 |
+| Search generated terms alone | 16 / .414 | 10 / .278 | 4 / .361 |
+| Reciprocal rank fusion, k=60 | 23 / .636 | 13 / .358 | 6 / .454 |
+| Alternate unique chunks, original first | 24 / .707 | 15 / .398 | 4 / .444 |
+| Promote one of eight original chunks | 27 / .648 | 14 / .327 | 7 / .454 |
+
+Local Ollama Llama 3.2 3B Q4_K_M (digest prefix `a80c4f17acd5`, seed 42, temperature 0) generated terms from each question and course name. A separate constrained call selected one excerpt from the first 450 characters of each candidate. It picked position 1 or 8 on 45/63 questions. Median call times were 524 ms for rewriting and 466 ms for selection on the development machine. Timings include local request overhead and depend on caching.
+
+**Decision.** Keep the original query. Only 16/27 paraphrases have a labeled page in the first eight chunks. Even a perfect selector over those eight could recover just one additional hit. Inspect alternative relevant pages for the other 11 before tuning the candidate search.
+
+After building the same index, replay the [saved model outputs](../results/rewrite.json) without Ollama or regenerate with local Ollama. The replay checks the index, query hashes and candidate page order. It reuses recorded timings.
+
+```bash
+python -m scripts.eval_rewrite --replay results/rewrite.json > replay.json
+TUTOR_MODEL=llama3.2 python -m scripts.eval_rewrite > regenerated.json
+```
+
+## Probability benchmark
+
+The following reports describe the original probability benchmark. Run commands at the repository root. Reproducing model runs requires the matching original PDF and index. The saved evaluations can be inspected without them.
 
 ## Evaluate the critic
 

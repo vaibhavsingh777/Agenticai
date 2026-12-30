@@ -102,11 +102,24 @@ def create_course(name, members):
     course = uuid4().hex
     graph = build(course, pages)
     graph["items"] = items(graph, pages)
-    graph.update(name=name, members=members)
+    graph.update(name=name, members=members, quiz_version=2)
     tmp = ROOT / f"{course}.tmp"
     tmp.write_text(json.dumps(graph))
     tmp.replace(ROOT / f"{course}.course")
     return {"id": course, "name": name}
+
+
+@lru_cache(maxsize=8)
+def _refresh_items(root, course):
+    """Rebuild old uploaded quizzes without rewriting the learner's files."""
+    import json
+    from pypdf import PdfReader
+    from service.diagnostic import items
+
+    doc = json.loads((root / f"{course}.course").read_text())
+    pages = {(key, i): p.extract_text() for key in doc["members"]
+             for i, p in enumerate(PdfReader(root / f"{key}.pdf").pages, 1)}
+    return items(doc, pages)
 
 
 def graph_for(course):
@@ -116,12 +129,8 @@ def graph_for(course):
             return json.loads(Path(f"data/db/{course}.json").read_text())
     for doc in uploaded_courses():
         if doc["id"] == course:
-            if "items" not in doc:
-                from pypdf import PdfReader
-                from service.diagnostic import items
-                pages = {(key, i): p.extract_text() for key in doc["members"]
-                         for i, p in enumerate(PdfReader(ROOT / f"{key}.pdf").pages, 1)}
-                doc["items"] = items(doc, pages)
+            if doc.get("quiz_version") != 2:
+                doc["items"] = _refresh_items(ROOT, course)
             return doc
     raise HTTPException(404, "Unknown course")
 
