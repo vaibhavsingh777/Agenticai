@@ -154,4 +154,8 @@ Eleven paraphrases lacked any labeled page in the initial eight candidates. Audi
 
 ## 28 · Freeze the single-learner scope
 
-Keep the local tutor, deterministic quiz history and direct MiniLM retrieval as the final portfolio version. Leave rewriting and reranking in offline evaluation. The [walkthrough](docs/interview.md) records the demo, résumé claims and limits of the evidence. No simulated learning gains or multi-user deployment are claimed.
+Keep local tutoring, deterministic quiz scoring and direct MiniLM retrieval. Leave rewriting and reranking in offline evaluation. No student outcome study established learning gains.
+
+## 29 · Make first use independent of the benchmark
+
+Ship a short original networking lesson for folder upload. Keep the initial library empty so the sample never enters a learner's index without their choice. Separate Docker setup, developer instructions and benchmark reproduction. The original course PDFs remain outside Git.

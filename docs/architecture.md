@@ -1,6 +1,6 @@
 # Petal system design
 
-**Interview summary.** Petal separates answering questions from measuring learning. A local language model explains text from selected PDF pages. A deterministic quiz scorer records evidence of understanding. A small probabilistic model turns those observations into the next study recommendation.
+Petal separates answering questions from measuring learning. A local language model explains text from selected PDF pages. A deterministic quiz scorer records evidence of understanding. A small probabilistic model turns those observations into the next study recommendation.
 
 ```mermaid
 flowchart TD
