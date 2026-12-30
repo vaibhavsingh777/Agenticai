@@ -119,3 +119,23 @@ Keep the original lecture as the default. Store uploaded PDFs in a separate loca
 ## 21 · Use a document workspace · Adopted 2026-12-27
 
 Follow SS_DESIGN.png with a full-width header, PDF sidebar and conversation pane. Keep the current document visible above chat and move the library into a drawer on narrow screens. Use a dark background, amber controls and DM Sans for interface text. Keep dedicated math glyphs for equations. The stacked logo replaces the mascot.
+
+## 22 · Index nested course decks · 2026-12-27
+
+Scan nested PDF folders on startup and preserve slide boundaries, filenames and one-based page labels from the loader. Remove the recurring institution header and skip identical cleaned slides within a deck. Use 500-character chunks with 50-character overlap. Keep a collection view and filter retrieval by document hash for lecture-specific study. This is text retrieval. Diagram interpretation and mastery tracking remain separate work. Keep the v1 probability benchmark separate from the active course.
+
+## 23 · Separate course graphs · 2026-12-27
+
+Use the first folder under data/raw_pdfs as the course boundary. Group browser folder uploads by a fresh identifier and persist them alongside their PDFs. Restrict course retrieval by course ID or a dedicated uploaded-course index. The networking map uses authored relationships gated by matches in the slides. Other courses use TF-IDF terms, page co-occurrence and reading order. These are exploratory links, not validated prerequisites or student progress estimates. Show up to six text matches per concept, prioritizing repeated mentions.
+
+## 24 · Use short, adaptive diagnostic rounds · 2026-12-28
+
+Use deterministic multiple-choice scoring to avoid depending on the LLM critic for labels. The networking bank uses authored scenarios and related PDF excerpts. Generic courses use extracted terms with the answer masked. Rank excerpts by overlap with the question and explanation, penalizing cover pages. Treat these as review references pending independent verification.
+
+Limit each round to three different concepts. Follow an outgoing edge after a correct answer or an incoming edge after a miss. Recommend a missed concept with no missed direct predecessor. This tests possible gaps without assuming every prerequisite is weak. Keep attempts transient until learner identity and retention controls are in place. The local endpoint trusts the submitted attempt history and is for practice only.
+
+## 25 · Finish the single-learner loop · 2026-12-30
+
+Use SQLite in the existing documents volume. Record quiz outcomes only, with idempotency by course, session and position. Recompute Bayesian Knowledge Tracing estimates and review dates from events. Keep unauthenticated practice local. Use provisional priors, show raw counts, and distinguish retrieved page links from verified factual citations. See [system design](docs/architecture.md).
+
+The earlier transient quiz design is superseded for browser sessions. Retain the stateless API path when no session ID is supplied. Use an isolated database for automated quiz smoke tests. Separate historical experiment reports from current instructions and retire legacy scripts and generated indexes from the working tree.

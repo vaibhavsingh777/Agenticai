@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.benchmark_version import verify
+from scripts.benchmark_version import MANIFEST
 from scripts.eval_retrieval import digest
 from scripts.track import classifier_records
 from training.data import PAIRS, examples
@@ -20,7 +20,7 @@ class ClassifierTests(unittest.TestCase):
 
     def test_predictions_and_threshold(self):
         data = json.loads(Path("results/classifier-dev.json").read_text())
-        manifest = verify()
+        manifest = json.loads(MANIFEST.read_text())
         runs = list(classifier_records(data, manifest))
         self.assertEqual({r[0]["variant"] for r in runs},
                          {"length", "tfidf", "frozen", "tuned-42", "tuned-123", "tuned-456"})

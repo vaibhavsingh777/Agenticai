@@ -121,7 +121,7 @@ function draw(){
   document.body.classList.toggle('chat',!!current)
   document.body.classList.remove('expanded')
   input.rows=current?1:2
-  for(const id of ['#history','#fresh','#mode','#pdf','#upload'])$(id).disabled=pending
+  for(const id of ['#history','#fresh','#mode','#pdf','#upload','#folder','#graph','#quiz','#progress'])$(id).disabled=pending
   feed.replaceChildren()
   let last
   for(const turn of current?.turns||[]){
@@ -142,6 +142,11 @@ function draw(){
       {left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},
       {left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}
     ]})
+    if(turn.references?.length){
+      const refs=el('details',box)
+      el('summary',refs,'Retrieved pages · '+turn.references.length)
+      turn.references.forEach(ref=>sourceLink(refs,ref))
+    }
     const copy=el('button',box)
     copy.innerHTML='<i data-lucide="copy"></i> Copy'
     copy.onclick=async()=>{
@@ -175,7 +180,9 @@ async function submit(turn){
       body:JSON.stringify({document:current.document||null,message:turn.question,mode:turn.mode,history})})
     if(!res.ok)failed=res.status===429?'Petal is busy. Try again shortly.':'No response from the tutor. Check Ollama and retry.'
     else{
-      turn.answer=(await res.json()).reply.trim()
+      const response=await res.json()
+      turn.references=response.references
+      turn.answer=response.reply.trim()
       if(!turn.answer)throw Error()
       chats=[structuredClone(current),...chats.filter(c=>c.id!==current.id)]
       save()
@@ -196,8 +203,11 @@ resize()
 statusCheck()
 window.addEventListener('focus',statusCheck)
 
-const pdf=$('#pdf'), sources=new Map([['','Expectations.pdf']])
+const courseIds=new Map(), collections=new Set()
+const pdf=$('#pdf'), sources=new Map()
 function register(doc){
+  if(doc.course)courseIds.set(doc.id,doc.course)
+  if(doc.collection)collections.add(doc.id)
   sources.set(doc.id,doc.name)
   pdf.add(new Option(doc.name,doc.id))
   renderFiles()
@@ -208,7 +218,7 @@ function choose(id){
   pdf.title=sources.get(id)
   renderFiles()
   try{localStorage.setItem('petal-source',id)}catch{}
-  const prompts=['Summarize the main ideas in this PDF.','Explain a key concept with an example.','Check my understanding.']
+  const prompts=sources.get(id)==="Computer Networks"?["Explain the layers of the protocol stack","How does TCP provide reliable delivery?","Check my understanding of routing"]:['Summarize the main ideas in this PDF.','Explain a key concept with an example.','Check my understanding.']
   document.querySelectorAll('.card span').forEach((span,i)=>span.textContent=id?prompts[i]:starters[i][0])
 }
 pdf.onchange=()=>{choose(pdf.value);openChat(null)}
@@ -235,17 +245,20 @@ $('#file').onchange=async e=>{
 }
 fetch('/documents').then(r=>r.json()).then(list=>{
   list.forEach(register)
+  if(!list.length)$('#source span').textContent='Upload a PDF or course folder to begin'
   const last=localStorage.getItem('petal-source')
-  if(!current&&sources.has(last))choose(last)
+  if(!current && list.length)choose(sources.has(last)?last:list[0].id)
 }).catch(()=>$('#notice').textContent='Could not load the PDF library.')
 
 function renderFiles(){
   const list=$('#files')
   list.replaceChildren()
-  $('#total').textContent=sources.size
-  $('#source span').textContent=sources.get(pdf.value)
+  $('#progress').hidden=$('#quiz').hidden=$('#graph').hidden=!courseIds.has(pdf.value)
+  $('#total').textContent=sources.size-collections.size
+  $('#source span').textContent=sources.get(pdf.value)||'Loading documents…'
   for(const [id,name] of sources){
     const b=el('button',list)
+    if(collections.has(id))b.className="course"
     b.title=name
     b.setAttribute('aria-pressed',String(id===pdf.value))
     b.innerHTML='<i data-lucide="file-text"></i>'
@@ -262,3 +275,225 @@ renderFiles()
 $('#toggle').onclick=()=>document.body.classList.toggle('expanded')
 $('#shade').onclick=()=>document.body.classList.remove('expanded')
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('expanded')})
+
+const graphButton=$('#graph'), map=$('#map')
+$('#folder').onclick=()=>$('#directory').click()
+$('#directory').onchange=async e=>{
+  const files=[...e.target.files].filter(f=>/\.pdf$/i.test(f.name))
+    .sort((a,b)=>a.webkitRelativePath.localeCompare(b.webkitRelativePath,undefined,{numeric:true}))
+  e.target.value=''
+  const notice=$('#notice')
+  document.body.classList.remove('expanded')
+  if(!files.length||files.length>100||files.some(f=>f.size>20*1024*1024)){
+    notice.textContent='Choose 1–100 PDFs, up to 20 MiB each.'
+    return
+  }
+  pending=true
+  draw()
+  try{
+    const members=[]
+    for(const file of files){
+      notice.textContent='Indexing '+(members.length+1)+' of '+files.length+' · '+file.name
+      const r=await fetch('/documents?name='+encodeURIComponent(file.name),{method:'POST',headers:{'Content-Type':'application/pdf'},body:file})
+      if(!r.ok)throw Error('Could not index '+file.name)
+      members.push((await r.json()).id)
+    }
+    notice.textContent='Building knowledge graph…'
+    const r=await fetch('/courses',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:files[0].webkitRelativePath.split('/')[0],members})})
+    if(!r.ok)throw Error('Could not group uploaded PDFs')
+    localStorage.setItem('petal-source',(await r.json()).id)
+    location.reload()
+  }catch(err){
+    notice.textContent=err.message+'. Completed uploads remain available after refresh.'
+    pending=false
+    draw()
+  }
+}
+$('#dismiss').onclick=()=>map.close()
+graphButton.onclick=async()=>{
+  const id=courseIds.get(pdf.value)
+  const tree=$('#tree'),detail=$('#detail')
+  tree.replaceChildren()
+  detail.replaceChildren()
+  $('#hint').textContent='Loading…'
+  map.showModal()
+  try{
+    const res=await fetch('/courses/'+id+'/graph')
+    if(!res.ok)throw Error()
+    const graph=await res.json()
+    $('#hint').textContent=sources.get(id)+' · '+graph.nodes.length+' concepts · '+(graph.curated?'Suggested prerequisites':'Estimated sequence from shared pages and reading order')
+    const edges=graph.edges
+    const buttons=new Map()
+    function show(node){
+      detail.replaceChildren()
+      for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(node.label===key))
+      el('h3',detail,node.label)
+      el('button',detail,'Start quiz here').onclick=()=>{map.close();startQuiz(node.label)}
+      for(const [heading,from,to] of [['Study first','target','source'],['Study next','source','target']]){
+        const links=edges.filter(e=>e[from]===node.label)
+        if(links.length)el('h4',detail,heading)
+        for(const edge of links){
+          const link=el('button',detail,edge[to]+' ↗')
+          link.title=edge.basis
+          link.onclick=()=>{buttons.get(edge[to]).click();buttons.get(edge[to]).scrollIntoView({block:'nearest'})}
+        }
+      }
+      el('h4',detail,'Source pages')
+      for(const ref of node.refs){
+        const link=el('button',detail,sources.get(ref.document)+' · p. '+ref.page)
+        link.onclick=()=>{
+          map.close()
+          choose(ref.document)
+          openChat(null)
+          selectMode('teach')
+          input.value='Explain '+node.label+' using this lecture.'
+          resize()
+        }
+      }
+    }
+    const depth=new Map()
+    function level(label){
+      if(!depth.has(label))depth.set(label,Math.max(0,...edges.filter(e=>e.target===label).map(e=>level(e.source)+1)))
+      return depth.get(label)
+    }
+    let prev=-1,group
+    for(const node of graph.nodes.sort((a,b)=>level(a.label)-level(b.label))){
+      const d=level(node.label)
+      if(d!==prev){
+        if(d)el('div',tree,'↓','connector')
+        group=el('div',tree,null,'level')
+        prev=d
+      }
+      const b=el('button',group,node.label)
+      buttons.set(node.label,b)
+      b.onclick=()=>show(node)
+    }
+    show(graph.nodes[0])
+  }catch{$('#hint').textContent='Could not load course graph.'}
+}
+
+const assessment=$('#assessment'), quizBody=$('#quizBody')
+let quizVersion=0
+$('#finish').onclick=()=>assessment.close()
+$('#quiz').onclick=()=>startQuiz()
+function startQuiz(focus){
+  const session=crypto.randomUUID()
+  const id=courseIds.get(pdf.value), attempts=[], version=++quizVersion
+  document.body.classList.remove('expanded')
+  $('#quizCourse').textContent=sources.get(id)
+  assessment.showModal()
+  async function request(){
+    quizBody.textContent='Preparing your quiz…'
+    try{
+      const response=await fetch('/courses/'+id+'/diagnostic',{method:'POST',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify({focus,attempts,session})})
+      const data=await response.json()
+      if(version!==quizVersion)return
+      if(!response.ok){quizBody.textContent=data.detail;return}
+      if(!attempts.length)ask(data)
+      else feedback(data)
+    }catch{
+      if(version!==quizVersion)return
+      quizBody.textContent='Could not reach the tutor. '
+      el('button',quizBody,'Retry').onclick=request
+    }
+  }
+  function ask(data){
+    quizBody.replaceChildren()
+    const q=data.question
+    el('small',quizBody,'QUESTION '+(attempts.length+1)+' / '+data.total)
+    el('h4',quizBody,q.question)
+    q.choices.forEach((choice,i)=>{
+      el('button',quizBody,String.fromCharCode(65+i)+'   '+choice,'option').onclick=()=>{
+        attempts.push({id:q.id,choice,options:q.choices.length})
+        request()
+      }
+    })
+  }
+  function feedback(data){
+    quizBody.replaceChildren()
+    const r=data.results.at(-1)
+    el('small',quizBody,r.correct?'CORRECT':'REVIEW THIS CONCEPT')
+    el('h4',quizBody,r.label)
+    if(!r.correct)el('p',quizBody,'Your answer: '+attempts.at(-1).choice)
+    el('p',quizBody,r.explanation)
+    const evidence=el('details',quizBody)
+    el('summary',evidence,sources.get(r.ref.document)+' · p. '+r.ref.page)
+    el('p',evidence,r.excerpt)
+    sourceLink(evidence,r.ref)
+    el('button',quizBody,data.question?'Next question':'See results','primary').onclick=()=>{
+      if(data.question)ask(data)
+      else results(data)
+    }
+  }
+  function results(data){
+    quizBody.replaceChildren()
+    const score=data.results.filter(r=>r.correct).length
+    el('h4',quizBody,score+' of '+data.total+' correct')
+    for(const r of data.results)el('p',quizBody,(r.correct?'✓  ':'Review · ')+r.label)
+    const label=data.review
+    if(label){
+      const source=data.results.find(r=>r.label===label).ref
+      el('p',quizBody,'Recommended review: '+label)
+      el('button',quizBody,'Study '+label,'primary').onclick=()=>{
+        assessment.close()
+        choose(source.document)
+        openChat(null)
+        selectMode('teach')
+        input.value='Explain '+label+' with a worked example and one practice question.'
+        resize()
+      }
+    }else el('p',quizBody,'You answered this set correctly. Try another set to check more concepts.')
+    el('button',quizBody,'Try another quiz').onclick=()=>startQuiz()
+  }
+  request()
+}
+
+function sourceLink(parent,ref){
+  const a=el('a',parent,(sources.get(ref.document)||'PDF')+' · p. '+ref.page+' ↗')
+  a.href='/documents/'+encodeURIComponent(ref.document)+'/pdf#page='+Number(ref.page)
+  a.target='_blank'
+  a.rel='noopener'
+}
+const dashboard=$('#dashboard')
+$('#exitProgress').onclick=()=>dashboard.close()
+$('#progress').onclick=async()=>{
+  const course=courseIds.get(pdf.value)
+  const stats=$('#stats')
+  document.body.classList.remove('expanded')
+  dashboard.showModal()
+  stats.textContent='Loading progress…'
+  try{
+    const res=await fetch('/courses/'+course+'/progress')
+    if(!res.ok)throw Error()
+    const data=await res.json()
+    stats.replaceChildren()
+    el('p',stats,sources.get(course))
+    const bar=el('div',stats,null,'totals')
+    for(const [label,value] of [['Answered',data.attempts],['Correct',data.correct],['Due now',data.due]]){
+      const tile=el('div',bar)
+      el('strong',tile,String(value))
+      el('small',tile,label)
+    }
+    function practice(topic){dashboard.close();startQuiz(topic)}
+    if(data.recommendation){
+      const next=el('button',stats,data.reason+' · '+data.recommendation+' →','next')
+      next.onclick=()=>practice(data.recommendation)
+    }
+    el('p',stats,'Mastery is an estimate from quiz answers. Select a topic to practice.')
+    const list=el('div',stats,null,'topicList')
+    for(const t of data.topics){
+      const b=el('button',list)
+      el('span',b,t.label)
+      el('span',b,t.attempts?t.correct+'/'+t.attempts:'New')
+      el('strong',b,t.attempts?Math.round(100*t.mastery)+'%':'—')
+      el('small',b,!t.due?'Unscheduled':t.due*1000<=Date.now()?'Due now':new Date(t.due*1000).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))
+      b.onclick=()=>practice(t.label)
+    }
+    if(data.history.length)el('h4',stats,'Recent answers')
+    for(const event of data.history){
+      el('p',stats,(event.correct?'Correct':'Missed')+' · '+event.label+' · '+new Date(event.at*1000).toLocaleString())
+    }
+  }catch{stats.textContent='Progress unavailable. Close and try again.'}
+}

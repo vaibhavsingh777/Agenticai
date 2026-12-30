@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from prometheus_client import CollectorRegistry, Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 from pydantic import BaseModel, ConfigDict, Field
 
-from service import library
+from service import library, diagnostic, progress
 from starlette.concurrency import run_in_threadpool
 from agents.runtime import CRITIC, MODEL
 
@@ -38,7 +38,25 @@ class Conversation(Question):
     history: list[Turn] = Field(default_factory=list, max_length=3)
 
 
+class Course(BaseModel):
+    name: str = Field(min_length=1, max_length=180)
+    members: list[str] = Field(min_length=1, max_length=100)
+
+
+class Attempt(BaseModel):
+    id: str = Field(max_length=24)
+    options: int = Field(default=4, ge=2, le=4)
+    choice: str = Field(max_length=100)
+
+
+class Quiz(BaseModel):
+    session: str | None = Field(default=None, pattern="^[a-f0-9-]{36}$")
+    focus: str | None = None
+    attempts: list[Attempt] = Field(default_factory=list, max_length=3)
+
+
 class Answer(BaseModel):
+    references: list[dict] = Field(default_factory=list)
     reply: str
     intent: str
     model: str
@@ -62,7 +80,7 @@ def create_app(loader=load_runner, probe=model_ready):
         app.state.run = loader()
         yield
 
-    app = FastAPI(title="Probability tutor", lifespan=lifespan)
+    app = FastAPI(title="Petal PDF tutor", lifespan=lifespan)
     slot = BoundedSemaphore(1)
     registry = CollectorRegistry()
     count = Counter("tutor_requests", "Chat responses", ["status", "intent"], registry=registry)
@@ -115,7 +133,54 @@ def create_app(loader=load_runner, probe=model_ready):
 
     @app.get("/documents")
     def documents():
-        return library.documents()
+        return library.listing()
+
+    @app.get("/documents/{key}/pdf")
+    def source_pdf(key: str):
+        return FileResponse(library.pdf_file(key), media_type="application/pdf",
+                            headers={"Content-Security-Policy": "sandbox", "Cache-Control": "no-store"})
+
+    @app.get("/courses/{course}/progress")
+    def learning_progress(course: str):
+        return progress.dashboard(course, library.graph_for(course))
+
+    @app.get("/courses/{course}/graph")
+    def course_graph(course: str):
+        return {k: v for k, v in library.graph_for(course).items() if k != "items"}
+
+    @app.post("/courses/{course}/diagnostic")
+    def diagnostic_round(course: str, body: Quiz):
+        graph = library.graph_for(course)
+        if len(graph.get("items", {})) < 2:
+            raise HTTPException(422, "This course needs more readable concept passages for a quiz.")
+        try:
+            results = [diagnostic.grade(graph, a.id, a.choice) for a in body.attempts]
+        except ValueError:
+            raise HTTPException(422, "Question expired. Restart the quiz.") from None
+        answers = {r["label"]: r["correct"] for r in results}
+        if len(answers) != len(results):
+            raise HTTPException(422, "Repeated question")
+        if body.session and results:
+            try:
+                progress.log(course, body.session, body.attempts, results)
+            except ValueError:
+                raise HTTPException(409, "Quiz changed. Start a new round.") from None
+        question = diagnostic.next_item(graph, answers, body.focus if not results else None)
+        missed = [k for k, correct in answers.items() if not correct]
+        # Prefer a missed prerequisite over its missed successor.
+        review = next((k for k in missed if not any(e["target"] == k and e["source"] in missed
+                       for e in graph["edges"])), None)
+        return dict(results=results, question=question, review=review,
+                    total=min(3, len(graph["items"])))
+
+    @app.post("/courses")
+    def create_course(body: Course):
+        if not slot.acquire(blocking=False):
+            raise HTTPException(429, "Tutor busy")
+        try:
+            return library.create_course(body.name, body.members)
+        finally:
+            slot.release()
 
     @app.post("/documents")
     async def upload(request: Request, name: str):
@@ -151,10 +216,11 @@ def create_app(loader=load_runner, probe=model_ready):
             raise HTTPException(429, "Tutor busy", headers={"Retry-After": "2"})
         try:
             if document:
-                state["passages"] = library.index(document).similarity_search(message, k=4)
+                state["passages"] = library.retrieve(document, message)
+            refs = library.references(state.get("passages", []))
             reply, state = app.state.run(message, state)
             request.state.intent = state["user_intent"]
-            return Answer(reply=reply, intent=state["user_intent"], model=MODEL, critic=CRITIC)
+            return Answer(references=refs, reply=reply, intent=state["user_intent"], model=MODEL, critic=CRITIC)
         except (httpx.TimeoutException, TimeoutError):
             raise HTTPException(504, "Model timed out") from None
         except Exception as exc:

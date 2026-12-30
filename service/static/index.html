@@ -18,12 +18,17 @@
 <h2>Available PDFs <span id="total">1</span></h2>
 <button id="upload"><i data-lucide="upload"></i>Upload PDF</button>
 <input hidden type="file" accept=".pdf,application/pdf" id="file">
-<select hidden id="pdf"><option value="">Expectations.pdf</option></select>
+<select hidden id="pdf"></select>
+<button id="folder">Upload course folder</button>
+<input hidden id="directory" type="file" webkitdirectory multiple>
+<button hidden id="graph">Knowledge graph</button>
+<button hidden id="quiz">Diagnostic quiz</button>
+<button hidden id="progress">Learning progress</button>
 <div id="files"></div>
 <div id="status">Connecting…</div>
 </aside>
 <main>
-<div id="source"><i data-lucide="file-text"></i><span>Expectations.pdf</span></div>
+<div id="source"><i data-lucide="file-text"></i><span>Loading documents…</span></div>
 <div id="notice" role="status"></div>
 <div id="welcome">
 <h1>What would you like to learn?</h1>
@@ -45,4 +50,10 @@
 </div></main>
 <dialog><div class="row"><h3>Chat history</h3><button id="close" aria-label="Close"><i data-lucide="x"></i></button></div>
 <p>Saved only in this browser.</p><div id="list"></div></dialog>
+<dialog id="map"><div class="row"><h3>Knowledge graph</h3><button id="dismiss">Close</button></div>
+<p id="hint"></p><div id="mapbody"><div id="tree"></div><div id="detail"></div></div></dialog>
+<dialog id="assessment"><div class="row"><h3>Diagnostic quiz</h3><button id="finish">Close</button></div>
+<p id="quizCourse"></p><div id="quizBody" aria-live="polite"></div></dialog>
+<dialog id="dashboard"><div class="row"><h3>Learning progress</h3><button id="exitProgress">Close</button></div>
+<div id="stats"></div></dialog>
 </body></html>

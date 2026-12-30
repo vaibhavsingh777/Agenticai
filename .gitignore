@@ -10,3 +10,11 @@ runs/
 
 frontend/node_modules/
 data/uploads/
+
+data/raw_pdfs/
+data/courses/
+data/db/catalog.json
+data/db/*.json
+
+data/db/
+private/

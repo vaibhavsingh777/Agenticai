@@ -8,6 +8,8 @@ from scripts.eval_retrieval import digest
 
 MANIFEST = Path("evaluation/v1.json")
 PDF = Path("data/raw_pdfs/Expectations.pdf")
+if not PDF.exists():
+    PDF = Path("runs/local/data/raw_pdfs/Expectations.pdf")
 
 
 def inputs():

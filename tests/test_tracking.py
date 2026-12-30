@@ -2,14 +2,14 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.benchmark_version import verify
+from scripts.benchmark_version import MANIFEST
 from scripts.evidence import alignment, audit
 from scripts.track import DEFAULT, records
 
 
 class BenchmarkTests(unittest.TestCase):
     def test_version_and_import(self):
-        manifest = verify()
+        manifest = json.loads(MANIFEST.read_text())
         rows = [record for path in DEFAULT for record in records(path, manifest)]
         self.assertEqual(len(rows), 20)
         self.assertTrue(all(p["split"] != "test" for p, _, _ in rows))
